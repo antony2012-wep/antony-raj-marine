@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07365c">
+<title>Antony Raj Marine | GP Rating Exam</title>
+<style>
+:root{--navy:#07365c;--blue:#0877bd;--pale:#edf5fb;--ink:#17324a;--green:#16834a;--red:#b83232}
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:var(--ink);font:16px Arial,sans-serif}
+header{background:linear-gradient(130deg,#052642,#0877bd);color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,6vw,36px);letter-spacing:1px}header p{margin:8px 0 0}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#fff;padding:10px;box-shadow:0 2px 8px #0001}
+button,.btn{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:#e5edf5;color:var(--navy)}button.danger{background:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:850px;margin:20px auto;padding:0 13px}.card{background:#fff;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #17324a12}
+h2{margin-top:0;color:var(--navy)}.muted{color:#63788a;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.subject{background:var(--pale);border:1px solid #d6e5f1;border-radius:12px;padding:17px;text-align:left;color:var(--navy);min-height:90px}
+.subject strong{display:block;font-size:18px;margin-bottom:6px}.field{width:100%;padding:13px;border:1px solid #bdcbd7;border-radius:8px;font-size:16px;margin:7px 0 14px}
+label{font-weight:bold}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.option{display:block;padding:14px;margin:10px 0;background:#f1f5f8;border:2px solid transparent;border-radius:9px;cursor:pointer}
+.option:has(input:checked){border-color:var(--blue);background:#e5f3fc}.option input{margin-right:10px;transform:scale(1.15)}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold}.timer{color:var(--red)}
+.hidden{display:none!important}.notice{padding:12px;background:#fff5d9;border-radius:8px;color:#705414;font-size:14px}
+.correct{color:var(--green)}.wrong{color:var(--red)}.questionnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.questionnav button{padding:8px 11px}
+footer{text-align:center;padding:25px;color:#63788a;font-size:13px}
+textarea{min-height:90px;resize:vertical}
+hr{border:0;border-top:1px solid #e2e8ee;margin:18px 0}
+@media(max-width:480px){.card{padding:16px}nav button{padding:10px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ANTONY RAJ MARINE</h1>
+  <p>GP RATING ONLINE EXAMINATION ACADEMY</p>
+</header>
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button class="secondary" onclick="showPage('history')">My Results</button>
+  <button class="secondary" onclick="showPage('admin')">Admin</button>
+</nav>
+<main>
+<section id="home" class="page">
+  <div class="card">
+    <h2>Welcome to GP Rating Exam Practice</h2>
+    <p>Practise maritime subjects with multiple-choice questions, a timed test and instant results.</p>
+    <label for="studentName">Student name</label>
+    <input class="field" id="studentName" placeholder="Enter your name" maxlength="50">
+    <div class="notice">Practice material for learning. These are not official examination questions or a guarantee of passing.</div>
+  </div>
+  <div class="card">
+    <h2>Select your subject</h2>
+    <div class="grid" id="subjects"></div>
+  </div>
+</section>
+
+<section id="exam" class="page hidden">
+  <div class="card">
+    <div class="topline"><span id="examTitle">Exam</span><span class="timer" id="timer">30:00</span></div>
+    <p class="muted" id="progress"></p>
+    <div class="questionnav" id="questionNav"></div>
+    <hr>
+    <h2 id="questionText"></h2>
+    <div id="answers"></div>
+    <div class="row">
+      <button class="secondary" id="prevBtn" onclick="moveQuestion(-1)">Previous</button>
+      <button id="nextBtn" onclick="moveQuestion(1)">Next</button>
+    </div>
+    <button class="danger" style="width:100%;margin-top:12px" onclick="submitExam(false)">Submit examination</button>
+  </div>
+</section>
+
+<section id="result" class="page hidden">
+  <div class="card">
+    <h2>Examination Result</h2>
+    <div id="scoreBox"></div>
+    <button onclick="showPage('home')">Back to subjects</button>
+    <button class="secondary" onclick="showPage('history')">View result history</button>
+  </div>
+  <div class="card"><h2>Answer review</h2><div id="review"></div></div>
+</section>
+
+<section id="history" class="page hidden">
+  <div class="card"><h2>My Results</h2><div id="historyList"></div></div>
+</section>
+
+<section id="admin" class="page hidden">
+  <div class="card">
+    <h2>Admin question manager</h2>
+    <p class="notice">Demo-only protection: the password below is stored in this page's JavaScript and is not secure. Do not use this version for confidential data or real student accounts.</p>
+    <div id="adminLogin">
+      <label for="adminPassword">Admin password</label>
+      <input class="field" id="adminPassword" type="password" placeholder="Enter demo password">
+      <button onclick="adminUnlock()">Unlock admin</button>
+      <p class="muted">Demo password: marine123</p>
+    </div>
+    <div id="adminPanel" class="hidden">
+      <label for="newSubject">Subject</label>
+      <select class="field" id="newSubject">
+        <option>Marine Engineering (MEK)</option><option>Navigation</option><option>Seamanship</option><option>Marine Safety</option><option>English</option><option>General Knowledge</option><option>MARPOL and OWS</option>
+      </select>
+      <label for="newQuestion">Question</label><textarea class="field" id="newQuestion" placeholder="Type the question"></textarea>
+      <label>Option A</label><input class="field" id="opt0" placeholder="Option A">
+      <label>Option B</label><input class="field" id="opt1" placeholder="Option B">
+      <label>Option C</label><input class="field" id="opt2" placeholder="Option C">
+      <label>Option D</label><input class="field" id="opt3" placeholder="Option D">
+      <label for="rightAnswer">Correct option</label>
+      <select class="field" id="rightAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      <label for="explanation">Explanation</label><textarea class="field" id="explanation" placeholder="Explain the correct answer"></textarea>
+      <button onclick="addQuestion()">Add question</button>
+      <button class="secondary" onclick="exportData()">Export questions backup</button>
+      <label for="importFile">Import questions backup (JSON)</label><input class="field" id="importFile" type="file" accept=".json,application/json" onchange="importData(event)">
+      <p id="adminMessage" class="muted"></p>
+      <hr><h3>Questions currently saved</h3><div id="questionCount"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>ANTONY RAJ MARINE · GP Rating Learning & Practice</footer>
+
+<script>
+const defaultQuestions = {
+ "Marine Engineering (MEK)":[
+  {q:"What is the main function of a diesel engine?",o:["Convert heat energy into mechanical energy","Produce fresh water","Separate oil from water","Measure pressure"],a:0,e:"A diesel engine converts the energy released by fuel combustion into mechanical work."},
+  {q:"What is the purpose of lubricating oil?",o:["Increase friction","Reduce friction and wear","Increase fuel consumption","Cool the accommodation"],a:1,e:"Lubricating oil forms a film between moving parts to reduce friction and wear."},
+  {q:"What does OWS stand for?",o:["Open Water System","Oil Water Separator","Oil Working Station","Oxygen Warning System"],a:1,e:"OWS means Oil Water Separator. It treats oily bilge water before any permitted discharge."},
+  {q:"Which instrument measures pressure?",o:["Thermometer","Tachometer","Pressure gauge","Hydrometer"],a:2,e:"A pressure gauge measures the pressure of a liquid or gas."},
+  {q:"What is the purpose of a cooling system in an engine?",o:["Prevent excessive temperature","Increase friction","Remove lubricating oil","Stop fuel injection"],a:0,e:"The cooling system removes excess heat and keeps engine temperatures within operating limits."}
+ ],
+ "Navigation":[
+  {q:"What does a nautical chart show?",o:["Only weather","Navigational information for an area","Engine spare parts","Crew wages"],a:1,e:"A nautical chart provides information such as depths, hazards, coastlines and aids to navigation."},
+  {q:"How many degrees are there in a full compass circle?",o:["90","180","270","360"],a:3,e:"A complete circle contains 360 degrees."}
+ ],
+ "Seamanship":[
+  {q:"What is a bowline commonly used to make?",o:["A fixed loop","A splice","A knot that cannot be untied","A metal joint"],a:0,e:"A bowline forms a fixed loop that does not readily slip."},
+  {q:"What is the forward end of a ship called?",o:["Stern","Bow","Beam","Keel"],a:1,e:"The bow is the forward end of a vessel."}
+ ],
+ "Marine Safety":[
+  {q:"What does PPE stand for?",o:["Personal Protective Equipment","Primary Power Engine","Port Protection Entry","Personal Passenger Entry"],a:0,e:"PPE means Personal Protective Equipment."},
+  {q:"What is the first priority when discovering a fire?",o:["Hide the fire","Raise the alarm","Open all doors","Ignore it"],a:1,e:"Raise the alarm immediately and follow the ship's emergency procedures."}
+ ],
+ "English":[
+  {q:"Choose the correct plural of '船' (ship).",o:["Ships","Shipies","Ship's","Ship"],a:0,e:"The usual plural of ship is ships."},
+  {q:"Choose the correct sentence.",o:["He go to deck.","He goes to deck.","He going deck.","He gone to deck."],a:1,e:"With he/she/it in the simple present, the verb normally takes -s or -es."}
+ ],
+ "General Knowledge":[
+  {q:"What is the capital of India?",o:["Mumbai","Chennai","New Delhi","Kolkata"],a:2,e:"New Delhi is the capital of India."}
+ ],
+ "MARPOL and OWS":[
+  {q:"What is the main purpose of MARPOL?",o:["Prevent pollution from ships","Regulate crew salaries","Measure ship speed","Control passenger tickets"],a:0,e:"MARPOL is the International Convention for the Prevention of Pollution from Ships."},
+  {q:"What does the 15 ppm alarm relate to?",o:["Oily water discharge monitoring","Fresh water temperature","Engine speed","Fire detection"],a:0,e:"The 15 ppm bilge alarm monitors oil content in machinery-space bilge water in accordance with applicable requirements."}
+ ]
+};
+
+const STORAGE_QUESTIONS="arm_questions_v1", STORAGE_RESULTS="arm_results_v1";
+let bank=loadBank(), activeSubject="", activeQuestions=[], current=0, chosen=[], remaining=1800, interval=null, finished=false;
+function loadBank(){try{return JSON.parse(localStorage.getItem(STORAGE_QUESTIONS))||structuredClone(defaultQuestions)}catch(e){return JSON.parse(JSON.stringify(defaultQuestions))}}
+function saveBank(){localStorage.setItem(STORAGE_QUESTIONS,JSON.stringify(bank))}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="history")renderHistory();
+ if(id==="home")renderSubjects();
+ if(id==="admin")document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";
+ window.scrollTo(0,0);
+}
+function renderSubjects(){
+ const box=document.getElementById("subjects");box.innerHTML="";
+ Object.keys(bank).forEach(subject=>{
+  const b=document.createElement("button");b.className="subject";
+  b.innerHTML="<strong>"+escapeHTML(subject)+"</strong><span>"+bank[subject].length+" practice questions</span>";
+  b.onclick=()=>startExam(subject);box.appendChild(b);
+ });
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function startExam(subject){
+ const name=document.getElementById("studentName").value.trim();
+ if(!name){alert("Please enter your name first.");document.getElementById("studentName").focus();return}
+ if(!bank[subject]||!bank[subject].length){alert("No questions have been added to this subject yet.");return}
+ activeSubject=subject;activeQuestions=bank[subject].map(q=>({...q}));current=0;chosen=Array(activeQuestions.length).fill(null);remaining=1800;finished=false;
+ document.getElementById("examTitle").textContent=subject;
+ showPage("exam");renderQuestion();startClock();
+}
+function startClock(){
+ clearInterval(interval);updateClock();
+ interval=setInterval(()=>{remaining--;updateClock();if(remaining<=0)submitExam(true)},1000);
+}
+function updateClock(){document.getElementById("timer").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")}
+function renderQuestion(){
+ const q=activeQuestions[current];
+ document.getElementById("progress").textContent="Question "+(current+1)+" of "+activeQuestions.length+" · "+chosen.filter(x=>x!==null).length+" answered";
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("answers").innerHTML="";
+ q.o.forEach((opt,i)=>{
+  const label=document.createElement("label");label.className="option";
+  const input=document.createElement("input");input.type="radio";input.name="answer";input.checked=chosen[current]===i;
+  input.onchange=()=>{chosen[current]=i;renderQuestionNav();document.getElementById("progress").textContent="Question "+(current+1)+" of "+activeQuestions.length+" · "+chosen.filter(x=>x!==null).length+" answered"};
+  label.append(input,document.createTextNode(opt));document.getElementById("answers").appendChild(label);
+ });
+ document.getElementById("prevBtn").disabled=current===0;
+ document.getElementById("nextBtn").textContent=current===activeQuestions.length-1?"Last question":"Next";
+ renderQuestionNav();
+}
+function renderQuestionNav(){
+ const nav=document.getElementById("questionNav");nav.innerHTML="";
+ chosen.forEach((a,i)=>{const b=document.createElement("button");b.className=a===null?"secondary":"";b.textContent=i+1;b.onclick=()=>{current=i;renderQuestion()};nav.appendChild(b)});
+}
+function moveQuestion(delta){current=Math.max(0,Math.min(activeQuestions.length-1,current+delta));renderQuestion()}
+function submitExam(auto){
+ if(finished)return;
+ const unanswered=chosen.filter(x=>x===null).length;
+ if(!auto&&!confirm("Submit your exam now? Unanswered questions: "+unanswered))return;
+ finished=true;clearInterval(interval);
+ let score=0;activeQuestions.forEach((q,i)=>{if(chosen[i]===q.a)score++});
+ const pct=Math.round(score/activeQuestions.length*100);
+ const record={name:document.getElementById("studentName").value.trim(),subject:activeSubject,score,total:activeQuestions.length,percentage:pct,date:new Date().toLocaleString()};
+ const records=JSON.parse(localStorage.getItem(STORAGE_RESULTS)||"[]");records.unshift(record);localStorage.setItem(STORAGE_RESULTS,JSON.stringify(records.slice(0,100)));
+ document.getElementById("scoreBox").innerHTML="<h1>"+score+" / "+activeQuestions.length+"</h1><h3>"+pct+"%</h3><p>"+(auto?"Time is over. Your exam was submitted automatically.":"Exam submitted successfully.")+"</p><p>Student: "+escapeHTML(record.name)+"</p><p>Subject: "+escapeHTML(activeSubject)+"</p>";
+ document.getElementById("review").innerHTML=activeQuestions.map((q,i)=>"<div><b>"+(i+1)+". "+escapeHTML(q.q)+"</b><p>Your answer: "+(chosen[i]===null?"Not answered":escapeHTML(q.o[chosen[i]]))+"</p><p class='"+(chosen[i]===q.a?"correct":"wrong")+"'>Correct answer: "+escapeHTML(q.o[q.a])+"</p><p>Explanation: "+escapeHTML(q.e||"No explanation provided.")+"</p></div><hr>").join("");
+ showPage("result");
+}
+function renderHistory(){
+ const records=JSON.parse(localStorage.getItem(STORAGE_RESULTS)||"[]"),box=document.getElementById("historyList");
+ box.innerHTML=records.length?records.map(r=>"<div class='card'><b>"+escapeHTML(r.name)+"</b><p>"+escapeHTML(r.subject)+"</p><p>Score: "+r.score+"/"+r.total+" ("+r.percentage+"%)</p><small>"+escapeHTML(r.date)+"</small></div>").join(""):"<p>No results yet. Complete a practice exam to see your results here.</p>";
+}
+function adminUnlock(){
+ if(document.getElementById("adminPassword").value==="marine123"){
+  document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";
+ }else alert("Incorrect demo password.");
+}
+function countQuestions(){return Object.values(bank).reduce((n,a)=>n+a.length,0)}
+function addQuestion(){
+ const subject=document.getElementById("newSubject").value,q=document.getElementById("newQuestion").value.trim(),o=[0,1,2,3].map(i=>document.getElementById("opt"+i).value.trim()),a=Number(document.getElementById("rightAnswer").value),e=document.getElementById("explanation").value.trim();
+ if(!q||o.some(x=>!x)){alert("Please fill in the question and all four options.");return}
+ if(!bank[subject])bank[subject]=[];
+ bank[subject].push({q,o,a,e});saveBank();document.getElementById("adminMessage").textContent="Question added successfully.";
+ document.getElementById("newQuestion").value="";[0,1,2,3].forEach(i=>document.getElementById("opt"+i).value="");document.getElementById("explanation").value="";
+ document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";renderSubjects();
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(bank,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="antony-raj-marine-questions.json";a.click();URL.revokeObjectURL(url);
+}
+function importData(event){
+ const file=event.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data!=="object")throw Error();bank=data;saveBank();renderSubjects();document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";document.getElementById("adminMessage").textContent="Question backup imported."}catch(e){alert("Could not read this JSON question backup.")}};
+ reader.readAsText(file);
+}
+renderSubjects();
+</script>
+</body>
+</html>
