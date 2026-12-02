@@ -250,3 +250,492 @@ renderSubjects();
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marine Engine Room Q&A</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e8f1f8;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --bg: #f8fafc;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .qa-container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .qa-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .qa-header h1 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.8rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #d0e3f3;
+    }
+
+    details.qa-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    details.qa-item summary {
+      padding: 15px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #ffffff;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.2s;
+    }
+
+    details.qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.qa-item summary:hover {
+      background-color: var(--primary-light);
+    }
+
+    details.qa-item summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-left: 12px;
+    }
+
+    details.qa-item[open] summary {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.qa-item[open] summary::after {
+      content: "−";
+    }
+
+    .qa-answer {
+      padding: 16px 20px;
+      color: var(--text-muted);
+      background-color: #ffffff;
+    }
+
+    .qa-answer ul, .qa-answer ol {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    .qa-answer li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="qa-container">
+  <div class="qa-header">
+    <h1>Marine Engine Room Questions & Answers</h1>
+    <p>Click any question to view the answer, or use the search bar to filter topics.</p>
+  </div>
+
+  <input type="text" id="searchInput" class="search-box" placeholder="Search questions or keywords (e.g., Boiler, Valve, MARPOL, Lathe)..." onkeyup="filterQA()">
+
+  <div class="controls">
+    <button class="btn" onclick="toggleAll(true)">Expand All</button>
+    <button class="btn" onclick="toggleAll(false)">Collapse All</button>
+  </div>
+
+  <div id="qaList">
+
+    <details class="qa-item">
+      <summary>1. What are the duties of the engine crew?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li>Assist ship engineers in routine maintenance and repair work.</li>
+          <li>Lubricate moving parts.</li>
+          <li>Clean parts and machinery spaces.</li>
+          <li>Operate and maintain pumps and valves.</li>
+          <li>Watchkeeping (checking parameters such as temperature, pressure, levels, and abnormalities).</li>
+          <li>Painting.</li>
+          <li>Look after Engine Room (ER) stores and spares.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>2. What is a machinery space?</summary>
+      <div class="qa-answer">Where machinery is fitted or kept.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>3. What is a system?</summary>
+      <div class="qa-answer">A group of machinery that supports ship operations (e.g., boiler, air compressor, fuel oil & lube oil system, cooling system, sewage system).</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>4. What is an engine?</summary>
+      <div class="qa-answer">An engine is a machine that converts any form of energy into mechanical energy.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>5. What is a machine?</summary>
+      <div class="qa-answer">A group of components assembled together to achieve a mechanical outcome.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>6. What types of engines are used on a ship?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Two-Stroke (Main Engine):</strong> Used for ship movement or propulsion.</li>
+          <li><strong>Four-Stroke (Auxiliary Engine):</strong> Used to generate electricity on the ship.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>7. What machinery is found in the Engine Room and Workshop?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Engine Room:</strong> Main engine, auxiliary engine, valves, pumps, boiler, incinerator, sewage plant, purifier.</li>
+          <li><strong>Workshop:</strong> Lathe machine, pedestal & hand drill machine, bench grinder, bending machine, welding machine.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>8. What emergency machinery is found in the Engine Room?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li>Emergency fire pump</li>
+          <li>Emergency generator</li>
+          <li>Fire detection system</li>
+          <li>Fire extinguishers (fixed and portable types)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>9. What is an Emergency Escape?</summary>
+      <div class="qa-answer">It is a short route used in an emergency situation to escape immediately.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>10. What types of tools are used on a ship?</summary>
+      <div class="qa-answer">
+        Hand tools, measuring tools, and cutting tools:
+        <ul>
+          <li><strong>Hammers:</strong> Ball peen, straight peen, cross peen, soft, mallet, sledge, chipping, claw (used for striking, shaping, adjusting, and removing workpieces and parts).</li>
+          <li><strong>Chisels:</strong> Flat, diamond point, cross-cut, round nose, side cut (used for cutting and chipping metal pieces).</li>
+          <li><strong>Screwdrivers:</strong> Flat, Phillips, stubby, insulated, tester (used to tighten and loosen screws).</li>
+          <li><strong>Files:</strong> Flat (bastard, second cut, fine cut), round, half-round, triangular, square, needle (used for removing extra material).</li>
+          <li><strong>Hacksaws:</strong> Fixed & adjustable (forward teeth), hand, power, pipe cutter, hole saw (used for cutting metal rods, pipes, tubes, and cables).</li>
+          <li><strong>Punches:</strong> Hole, number, letter, center (used for marking out and locating centers).</li>
+          <li><strong>Vices:</strong> Bench, pipe, drill vice (used for holding workpieces, pipes, or tubes).</li>
+          <li><strong>Spanners:</strong> Open-ended (single & double-ended), ring spanner (double-ended, normal, special duty), combination (one side open, one side ring), adjustable (hook spanner), heavy-duty (slogging spanner), socket spanner (sockets, extension, universal joints, ratchet drive), pipe wrench, Allen key.</li>
+          <li><strong>Pliers:</strong> Combination, round nose, flat nose, snipe nose, circlip, insulated, multi-grip (used for holding, gripping, pulling, turning small parts, and twisting).</li>
+          <li><strong>Lifting Tackles & Devices:</strong> Eye bolts, wire slings, shackles, chains, hooks, pulley blocks, chain blocks, ratchet blocks, cranes (used for lifting and moving heavy objects).</li>
+          <li><strong>Measuring Tools:</strong> Try square, calipers, vernier caliper, micrometer, steel scale, sounding tape, measuring tapes, feeler gauge, thread gauges.</li>
+          <li><strong>Taps & Dies:</strong> Taps (taper, plug, bottoming with tap handle) for making internal threads; Die sets (die and ratchet handle) for making outer threads.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>11. What precautions should be taken when using tools?</summary>
+      <div class="qa-answer">Ensure tools are clean, oil- and grease-free, properly fitted and held during use, and always use the right tool for the job.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>12. What precautions should be taken while using lifting devices?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li>Check that the lifting gear's Safe Working Load (SWL) is sufficient for the object.</li>
+          <li>Check the condition of the lifting device—ensure moving parts are properly lubricated and chains are grease-free.</li>
+          <li>Make fast hooks and slings properly.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>13. What measurement units are used on a ship?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Pressure:</strong> kg/cm² or Bar</li>
+          <li><strong>Temperature:</strong> Degrees Celsius (°C) or Centigrade</li>
+          <li><strong>Level:</strong> Meters, centimeters, millimeters (m, cm, mm)</li>
+          <li><strong>Tank Contents:</strong> Cubic meters, liters, or tonnes (m³, L, t)</li>
+          <li><strong>Weight:</strong> Kilograms (kg)</li>
+          <li><strong>Distance:</strong> Nautical Miles</li>
+          <li><strong>Ship Speed:</strong> Knots</li>
+          <li><strong>Current:</strong> Amperes (A)</li>
+          <li><strong>Voltage:</strong> Volts (V)</li>
+          <li><strong>Power:</strong> Watts, Kilowatts (W, kW)</li>
+          <li><strong>Frequency:</strong> Hertz (Hz)</li>
+          <li><strong>Revolutions:</strong> Revolutions Per Minute (RPM)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>14. What instruments are found in the Engine Room?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Thermometers:</strong> Pocket (vertical), scoop, pyrometer, infrared.</li>
+          <li><strong>Pressure Gauges:</strong> Pressure, compound, vacuum gauge.</li>
+          <li><strong>Electrical Indicators:</strong> Ammeter, voltmeter, power meter.</li>
+          <li><strong>Level Gauges:</strong> Gauge glass (tubular, reflection, bi-color type), sight glass, dipstick.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>15. Name the auxiliary equipment or machinery onboard.</summary>
+      <div class="qa-answer">
+        Valves & pumps, purifiers, boiler, air compressor, auxiliary generators, fresh water generator, sewage treatment plant, air conditioning, hydrophore, ER ventilation, incinerator, and cargo handling gear.
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>16. What is the function of valves?</summary>
+      <div class="qa-answer">Valves are used to control the flow of all liquids and air.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>17. What are the types of valves?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Globe Valve (screw-type stop and non-return):</strong> Steam, air, water, oil lines.</li>
+          <li><strong>Gate Valve:</strong> Ballast line, cargo line, seawater line, bunker line.</li>
+          <li><strong>Butterfly Valve:</strong> Deck line, overboard discharge.</li>
+          <li><strong>Storm Valve:</strong> Accommodation overboard discharge.</li>
+          <li><strong>Cock Valve:</strong> Cargo line on chemical and oil tankers.</li>
+          <li><strong>Check Valve (one-direction flow):</strong> Overboard discharge, feed valve in boiler.</li>
+          <li><strong>Spring-Loaded Valve:</strong> Safety valve, relief valve.</li>
+          <li><strong>Solenoid Valve (automatic electric-operated):</strong> Water or oil lines.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>18. What are the parts of a Gate Valve?</summary>
+      <div class="qa-answer">Hand wheel, spindle, stuffing box, valve cover, valve disc, valve seat, and casing.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>19. What are the parts of a Globe Valve?</summary>
+      <div class="qa-answer">Hand wheel, yoke, yoke bush, gland, gland bolt, bonnet, gland packing, stem, stem nut, disc, disc seat, body, and flange.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>20. What types of pumps are used on a ship?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Reciprocating Pump (Piston Type):</strong> Bilge pump.</li>
+          <li><strong>Gear Pump:</strong> Fuel oil and lube oil purposes.</li>
+          <li><strong>Screw Pump:</strong> Main engine lubrication & fuel oil transfer.</li>
+          <li><strong>Centrifugal Pump:</strong> Seawater and fresh water circulation, cargo pump on tankers.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>21. What is priming?</summary>
+      <div class="qa-answer">Priming is the process of removing air from a pump system (specifically a centrifugal pump).</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>22. What checks are done during a watch on pumps?</summary>
+      <div class="qa-answer">Check pressure, load (motor amps), vibration, leakage from glands or seals, and motor temperature.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>23. What are joints, gaskets, and packings?</summary>
+      <div class="qa-answer">Joints, gaskets, and packings are used to prevent leakages between two parts such as pipe flanges, valve covers, valve bodies, and cylinder heads.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>24. What materials are used to make joints, gaskets, and packings?</summary>
+      <div class="qa-answer">Rubber, compressed sheet, cork, felt, sponge, plastic, and thermal materials.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>25. What are the uses of oil onboard?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>As Fuel:</strong> Diesel, low-sulfur fuel oil, heavy fuel oil.</li>
+          <li><strong>As Lubrication:</strong> Main Engine, Auxiliary Engine, compressors, purifiers.</li>
+          <li><strong>As Power Transmission:</strong> Hydraulic operations, crane operations, mooring winches, windlass.</li>
+          <li><strong>As Heating Medium:</strong> Thermal oil heating systems.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>26. What types of filters are used onboard?</summary>
+      <div class="qa-answer">
+        Filters are used for fuel and lube oil cleaning:
+        <ul>
+          <li><strong>Strainer:</strong> For removing large solid particles.</li>
+          <li><strong>Auto-Clean Filter:</strong> For removing solid particles using self-cleaning features.</li>
+          <li><strong>Centrifugal Purifier:</strong> For removing tiny solid particles, water, and sludge.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>27. What is a Fresh Water Generator and what are its benefits?</summary>
+      <div class="qa-answer">
+        A fresh water generator produces fresh water from seawater by evaporation.
+        <ul>
+          <li><strong>Benefits:</strong> More cargo space, cost savings from not buying water, and a reliable supply of quality water for drinking, cooking, boiler feed, and Main Engine cooling.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>28. What is the use of a Hydrophore?</summary>
+      <div class="qa-answer">It is used for domestic water supply by pressurizing water tanks.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>29. What is a Boiler and what are its types?</summary>
+      <div class="qa-answer">
+        A boiler is used for steam generation. Steam is used for fuel oil heating, oil purification, domestic air and water heating, and cargo heating on oil tankers.
+        <ul>
+          <li><strong>Water Tube Type:</strong> High pressure.</li>
+          <li><strong>Smoke Tube Type:</strong> Low pressure.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>30. What are the Boiler Mountings?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li>2 Safety valves</li>
+          <li>2 Gauge glasses</li>
+          <li>Steam stop valve</li>
+          <li>Feed check valve</li>
+          <li>Pressure gauge</li>
+          <li>Blow-off cock</li>
+          <li>Manhole door</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>31. What checks are done during a watch on a boiler?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li>Water level in the boiler and hot well</li>
+          <li>Steam pressure</li>
+          <li>Leakages from joints</li>
+          <li>Feed pump operation</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>32. What is waste management (MARPOL color codes)?</summary>
+      <div class="qa-answer">
+        It is the management of waste materials according to MARPOL rules:
+        <ul>
+          <li><strong>Red:</strong> Plastic waste (land ashore)</li>
+          <li><strong>Green:</strong> Food waste</li>
+          <li><strong>Yellow:</strong> Incinerator ashes (land ashore)</li>
+          <li><strong>Blue:</strong> Operational waste (land ashore)</li>
+          <li><strong>Orange:</strong> Cooking oil (incinerate or land ashore)</li>
+          <li><strong>Grey:</strong> Domestic waste (incinerate or land ashore)</li>
+          <li><strong>Brown:</strong> Cargo residue</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>33. What is an Oily Water Separator (OWS)?</summary>
+      <div class="qa-answer">An OWS removes oil traces from bilge water. It is an essential machine under MARPOL rules; water discharge is allowed automatically by the monitoring system only if the oil content is below 15 PPM.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>34. What is a Sewage Plant?</summary>
+      <div class="qa-answer">It is a system fitted onboard according to MARPOL rules to treat and discharge human waste. It has 3 chambers: aeration chamber, settling chamber, and chlorination chamber.</div>
+    </details>
+
+    <details class="qa-item">
+      <summary>35. What is the composition of paint and its benefits?</summary>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Composition:</strong> Pigment, vehicle, drier, primer.</li>
+          <li><strong>Benefits:</strong> Prevents corrosion, stops direct contact with the atmosphere, and reduces repair work.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="qa-item">
+      <summary>36. How do you prepare a surface for painting?</summary>
+      <div class="qa-ans
