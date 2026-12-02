@@ -746,9 +746,7 @@ questions.forEach((item, index) => {
   document.getElementById("result").innerHTML =
     "Your Score: " + score + " / " + questions.length +
 "<br>Percentage: " +
-Math.round(score / questions.length * 100) + "%";
-
-function restartExam() {
+  
   document.getElementById("result").innerHTML = "";
   loadQuestions();
 }
