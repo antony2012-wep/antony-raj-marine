@@ -248,6 +248,234 @@ function importData(event){
 }
 renderSubjects();
 </script>
+  
+<section id="marine-exam">
+  <h2>Marine Engine Room - Practice Exam</h2>
+  <p>Choose the correct answer for each question.</p>
+
+  <div id="questions"></div>
+
+  <button onclick="submitExam()">Submit Exam</button>
+  <button onclick="restartExam()">Try Again</button>
+
+  <div id="result"></div>
+</section>
+
+<style>
+#marine-exam {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #f2f8ff;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  color: #172b4d;
+}
+
+#marine-exam h2 {
+  text-align: center;
+  color: #064b80;
+}
+
+.question {
+  background: white;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 8px;
+  border: 1px solid #cbd9e8;
+}
+
+.question p {
+  font-weight: bold;
+}
+
+.option {
+  display: block;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#marine-exam button {
+  padding: 12px 20px;
+  margin: 8px 4px;
+  background: #075a9c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#marine-exam button:hover {
+  background: #003d70;
+}
+
+.correct {
+  color: green;
+  font-weight: bold;
+}
+
+.wrong {
+  color: red;
+  font-weight: bold;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+
+<script>
+const examQuestions = [
+  {
+    q: "Boiler is related to",
+    options: [
+      "Steam Generation",
+      "Human waste",
+      "Storing Vegetables",
+      "Steering"
+    ],
+    answer: 0
+  },
+  {
+    q: "Which of the following is bottom most part of a diesel engine?",
+    options: [
+      "Connecting Rod",
+      "Piston",
+      "Turbo charger",
+      "Exhaust valve"
+    ],
+    answer: 0
+  },
+  {
+    q: "Main Engine is part of the",
+    options: [
+      "Ballast",
+      "Electrical",
+      "Propulsion",
+      "Bilge"
+    ],
+    answer: 2
+  },
+  {
+    q: "Domestic Fridge is related to",
+    options: [
+      "Human waste",
+      "Steering",
+      "Starting of Main Engine",
+      "Storing Vegetables"
+    ],
+    answer: 3
+  },
+  {
+    q: "Which of the following is top most part of a diesel engine?",
+    options: [
+      "Piston",
+      "Cylinder head",
+      "Crank shaft",
+      "Crankcase door"
+    ],
+    answer: 1
+  },
+  {
+    q: "Which of the following is lower most part of a diesel engine?",
+    options: [
+      "Turbo charger",
+      "Exhaust valve",
+      "Bed plate",
+      "Piston"
+    ],
+    answer: 2
+  },
+  {
+    q: "Which of the following is within the engine room?",
+    options: [
+      "Paint storage room",
+      "CO2 Room",
+      "Cargo pump room",
+      "Purifiers room"
+    ],
+    answer: 3
+  },
+  {
+    q: "Which of the following is not within the engine room?",
+    options: [
+      "Fresh water generator",
+      "Fire pump",
+      "Fridge room",
+      "Refrigeration machinery"
+    ],
+    answer: 2
+  }
+];
+
+function loadQuestions() {
+  const container = document.getElementById("questions");
+  container.innerHTML = "";
+
+  examQuestions.forEach((item, index) => {
+    let html = `
+      <div class="question" id="question${index}">
+        <p>${index + 1}. ${item.q}</p>
+    `;
+
+    item.options.forEach((option, i) => {
+      html += `
+        <label class="option">
+          <input type="radio" name="q${index}" value="${i}">
+          ${String.fromCharCode(65 + i)}. ${option}
+        </label>
+      `;
+    });
+
+    html += `<div id="feedback${index}"></div></div>`;
+    container.innerHTML += html;
+  });
+}
+
+function submitExam() {
+  let score = 0;
+
+  examQuestions.forEach((item, index) => {
+    const selected = document.querySelector(
+      'input[name="q' + index + '"]:checked'
+    );
+
+    const feedback = document.getElementById("feedback" + index);
+    const question = document.getElementById("question" + index);
+
+    question.querySelectorAll("input").forEach(input => {
+      input.disabled = true;
+    });
+
+    if (selected && Number(selected.value) === item.answer) {
+      score++;
+      feedback.innerHTML = '<p class="correct">Correct Answer!</p>';
+    } else {
+      feedback.innerHTML =
+        '<p class="wrong">Wrong! Correct Answer: ' +
+        String.fromCharCode(65 + item.answer) +
+        '. ' + item.options[item.answer] + '</p>';
+    }
+  });
+
+  document.getElementById("result").innerHTML =
+    "Your Score: " + score + " / " + examQuestions.length +
+    "<br>Percentage: " +
+    Math.round(score / examQuestions.length * 100) + "%";
+}
+
+function restartExam() {
+  document.getElementById("result").innerHTML = "";
+  loadQuestions();
+}
+
+loadQuestions();
+</script>
+  
 </body>
 </html>
 <!DOCTYPE html>
