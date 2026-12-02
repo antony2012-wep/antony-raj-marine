@@ -505,12 +505,214 @@ const examQuestions = [
     answer: 0
   }
 ];
+let currentSet = 1; 
+function selectSet(setNumber) {
+  currentSet = setNumber;
+  loadQuestions();
+   }
+  ];
+  const set2Questions = [
+{
+  q: "The unit of Temperature is",
+  options: ["Kg/cm2 or Bar", "Degree Centigrade", "Cubic meters or Liters", "Kilowatt"],
+  answer: 1
+},
+{
+  q: "Air Compressor is part of which system?",
+  options: ["Ballast", "Electrical", "Fuel oil", "Compressed air"],
+  answer: 3
+},
+{
+  q: "Reciprocating Pump is a part of which system?",
+  options: ["Bilge", "Fuel oil", "Propulsion", "Ballast"],
+  answer: 0
+},
+{
+  q: "Air compressor is related to which operation?",
+  options: ["Human waste", "Storing Vegetables", "Steering", "Starting of Main Engine"],
+  answer: 3
+},
+{
+  q: "Most common use of Cock is",
+  options: ["Steam line", "Ballast line", "Gauge glass", "Deck water line"],
+  answer: 2
+},
+{
+  q: "Levers/Handles are an actuator for",
+  options: ["Gate Valve", "Safety Valve", "Butterfly Valve / Ball Valve", "Globe Valve"],
+  answer: 2
+},
+{
+  q: "Most common use of Fire hydrant is",
+  options: ["Steam line", "Deck water line", "Ballast line", "Gauge glass"],
+  answer: 1
+},
+{
+  q: "Which of the following is NOT a type of pump?",
+  options: ["Gear", "Non-return", "Reciprocating", "Screw"],
+  answer: 1
+},
   
+{
+  q: "Main Engine is part of which system?",
+  options: ["Ballast", "Electrical", "Bilge", "Propulsion"],
+  answer: 3
+},
+{
+  q: "The unit of Power is",
+  options: ["Minutes", "Kilowatt", "Cubic meters or Liters", "Kg/cm2 or Bar"],
+  answer: 1
+},
+{
+  q: "The unit of Sounding is",
+  options: ["Minutes", "Meters and Centimeters", "Kilowatt", "Ampere"],
+  answer: 1
+},
+{
+  q: "Most common use of Non Return valve is",
+  options: ["Bilge line", "Steam line", "Gauge glass", "Ballast line"],
+  answer: 1
+},
+{
+  q: "The Function of a Centrifugal Separator is to",
+  options: ["Trap solid particles", "Separate solid and liquids", "Pressurize liquids", "Pressurize air or gases"],
+  answer: 1
+},
+{
+  q: "Hellsaw pump is used in",
+  options: ["Steering gear system", "Main engine", "Boiler", "Incinerator"],
+  answer: 2
+},
+{
+  q: "How many gauge glasses are provided on an oil-fired boiler?",
+  options: ["One Remote type", "One Electronic type", "Two glass type", "One glass type"],
+  answer: 2
+},
+  
+{
+  q: "Which instrument is used for measuring Length?",
+  options: ["Thermometer", "Steel scale", "Micrometer", "Depth gauge"],
+  answer: 1
+},
+{
+  q: "Purifier is a part of which system?",
+  options: ["Bilge", "Fuel oil", "Ballast", "Propulsion"],
+  answer: 1
+},
+{
+  q: "What is the main function of a Purifier on a ship?",
+  options: ["Purify fuels and lubricating oils", "Clean air before it enters diesel engine", "Remove human waste", "Clean bilge and ballast water"],
+  answer: 0
+},
+{
+  q: "What is the function of valves?",
+  options: ["Ventilation", "Store air", "Remove solid impurities from liquids", "Control flow"],
+  answer: 3
+},
+{
+  q: "Springs are an actuator for",
+  options: ["Ball Valve", "Turbo Charger", "Gate Valve", "Safety Valve"],
+  answer: 3
+},
+{
+  q: "Bar is a unit of",
+  options: ["Pressure", "Temperature", "Length", "Mass"],
+  answer: 0
+},
+{
+  q: "Fresh Water Generator is related to",
+  options: ["Starting of Main Engine", "Storing Vegetables", "Evaporator", "Steering"],
+  answer: 2
+},
+{
+  q: "Hydraulic devices are an actuator for",
+  options: ["Ball Valve", "Exhaust Valve", "Relief Valves", "Safety Valve"],
+  answer: 2
+},
+{
+  q: "Most common use of Butterfly Valve is",
+  options: ["Steam line", "Gauge glass", "Ballast line", "Deck water line"],
+  answer: 2
+},
+{
+  q: "What is the function of an Air Bottle?",
+  options: ["Ventilation", "Cooling or heating", "Store air", "Control flow"],
+  answer: 2
+},
+{
+  q: "Boiler is a part of which system?",
+  options: ["Propulsion", "Steam generation and distribution", "Ballast", "Bilge"],
+  answer: 1
+},
+{
+  q: "What is the unit of Tank Capacity?",
+  options: ["Minutes", "Kg/cm2 or Bar", "Cubic meters or Liters", "Kilowatt"],
+  answer: 2
+},
+{
+  q: "How many safety valves are provided on a steam boiler?",
+  options: ["Three", "Four", "Two", "One"],
+  answer: 2
+},
+{
+  q: "Which instrument is used for centering an object on the lathe chuck?",
+  options: ["Vernier Callipers", "Micrometer", "Steel Scale", "Dial Gauge"],
+  answer: 3
+},
+    
+{
+  q: "Which instrument is used for measuring propeller drop?",
+  options: ["Micrometer", "Depth gauge", "Poker gauge", "Dual pressure gauge"],
+  answer: 2
+},
+{
+  q: "Which of the following is NOT the job of an Engine Room Rating?",
+  options: ["Operate main engine", "Assist in watch keeping", "Painting Engine Room", "Assist in maintenance work"],
+  answer: 0
+},
+{
+  q: "What is the function of a Level Gauge?",
+  options: ["Pressurize liquids", "Separate solid and liquids", "Indicate pressure", "Indicate level"],
+  answer: 3
+},
+{
+  q: "Oil cargo is discharged from tankers using",
+  options: ["Screw pump", "Vane type pump", "Centrifugal pump", "Gear pump"],
+  answer: 2
+},
+{
+  q: "Which instrument is used for measuring steam pressure in a boiler?",
+  options: ["Sight Glass", "Pressure gauge", "Depth gauge", "Pressure Regulator"],
+  answer: 1
+},
+{
+  q: "The welding arc length should be",
+  options: ["6.12 mm", "20 mm", "Equal to the diameter of the electrode", "Less than the diameter of the electrode"],
+  answer: 2
+},
+{
+  q: "Crankshaft in a Diesel engine",
+  options: ["Rotates in place", "Moves up and down", "Oscillates", "Stays in place"],
+  answer: 0
+},
+{
+  q: "Turning gear on main engine is provided for",
+  options: ["Releasing parts if jammed", "Turning the engine during overhaul", "Ensure turning of the propeller", "Remove exhaust gases from cylinders"],
+  answer: 1
+},
+{
+  q: "The purpose of Relief Valve on a generator engine is for",
+  options: ["Safety", "Fuel inlet", "Compress air", "Fresh air intake"],
+  answer: 0
+}
+    
+];
 function loadQuestions() {
   const container = document.getElementById("questions");
   container.innerHTML = "";
 
-  examQuestions.forEach((item, index) => {
+  const questions = currentSet === 1 ? examQuestions : set2Questions;
+questions.forEach((item, index) => {
     let html = `
       <div class="question" id="question${index}">
         <p>${index + 1}. ${item.q}</p>
@@ -533,7 +735,8 @@ function loadQuestions() {
 function submitExam() {
   let score = 0;
 
-  examQuestions.forEach((item, index) => {
+  const questions = currentSet === 1 ? examQuestions : set2Questions;
+questions.forEach((item, index) => {
     const selected = document.querySelector(
       'input[name="q' + index + '"]:checked'
     );
@@ -557,10 +760,9 @@ function submitExam() {
   });
 
   document.getElementById("result").innerHTML =
-    "Your Score: " + score + " / " + examQuestions.length +
-    "<br>Percentage: " +
-    Math.round(score / examQuestions.length * 100) + "%";
-}
+    "Your Score: " + score + " / " + questions.length +
+"<br>Percentage: " +
+Math.round(score / questions.length * 100) + "%";
 
 function restartExam() {
   document.getElementById("result").innerHTML = "";
@@ -574,6 +776,8 @@ loadQuestions();
 <h2>Marine Engine Room - Online Practice Exam</h2>
 <p>Total Questions: 70</p>
 <div id="questions"></div>
+<button onclick="selectSet(1)">Set 1</button>
+<button onclick="selectSet(2)">Set 2</button>
 <button onclick="submitExam()">Submit Exam</button>
 <button onclick="restartExam()">Try Again</button>
 <div id="result"></div>
@@ -627,7 +831,7 @@ text-align:center;
 </style>
 
 <script>
-const set1Questions = [
+const exam setQuestions = [
 
 {q:"Boiler is related to",o:["Steam Generation","Human waste","Storing Vegetables","Steering"],a:0},
 {q:"Which of the following is bottom most part of a diesel engine?",o:["Connecting Rod","Piston","Turbo charger","Exhaust valve"],a:0},
