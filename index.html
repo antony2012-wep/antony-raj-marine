@@ -716,11 +716,13 @@ questions.forEach((item, index) => {
   });
 }
 
+
 function submitExam() {
   let score = 0;
 
   const questions = currentSet === 1 ? examQuestions : set2Questions;
-questions.forEach((item, index) => {
+
+  questions.forEach((item, index) => {
     const selected = document.querySelector(
       'input[name="q' + index + '"]:checked'
     );
@@ -745,11 +747,17 @@ questions.forEach((item, index) => {
 
   document.getElementById("result").innerHTML =
     "Your Score: " + score + " / " + questions.length +
-"<br>Percentage: " +
-  
+    "<br>Percentage: " +
+    Math.round(score / questions.length * 100) + "%";
+}
+
+function restartExam() {
   document.getElementById("result").innerHTML = "";
   loadQuestions();
 }
+
+loadQuestions();
+  
   
 </script>
   
