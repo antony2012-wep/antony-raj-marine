@@ -1,728 +1,305 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07365c">
-<title>Antony Raj Marine | GP Rating Exam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANTONY RAJ MARINE</title>
+
 <style>
-:root{--navy:#07365c;--blue:#0877bd;--pale:#edf5fb;--ink:#17324a;--green:#16834a;--red:#b83232}
-*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:var(--ink);font:16px Arial,sans-serif}
-header{background:linear-gradient(130deg,#052642,#0877bd);color:white;padding:25px 16px;text-align:center}
-header h1{margin:0;font-size:clamp(25px,6vw,36px);letter-spacing:1px}header p{margin:8px 0 0}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#fff;padding:10px;box-shadow:0 2px 8px #0001}
-button,.btn{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
-button.secondary{background:#e5edf5;color:var(--navy)}button.danger{background:var(--red)}
-button:disabled{opacity:.45;cursor:not-allowed}
-main{max-width:850px;margin:20px auto;padding:0 13px}.card{background:#fff;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #17324a12}
-h2{margin-top:0;color:var(--navy)}.muted{color:#63788a;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.subject{background:var(--pale);border:1px solid #d6e5f1;border-radius:12px;padding:17px;text-align:left;color:var(--navy);min-height:90px}
-.subject strong{display:block;font-size:18px;margin-bottom:6px}.field{width:100%;padding:13px;border:1px solid #bdcbd7;border-radius:8px;font-size:16px;margin:7px 0 14px}
-label{font-weight:bold}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.option{display:block;padding:14px;margin:10px 0;background:#f1f5f8;border:2px solid transparent;border-radius:9px;cursor:pointer}
-.option:has(input:checked){border-color:var(--blue);background:#e5f3fc}.option input{margin-right:10px;transform:scale(1.15)}
-.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold}.timer{color:var(--red)}
-.hidden{display:none!important}.notice{padding:12px;background:#fff5d9;border-radius:8px;color:#705414;font-size:14px}
-.correct{color:var(--green)}.wrong{color:var(--red)}.questionnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.questionnav button{padding:8px 11px}
-footer{text-align:center;padding:25px;color:#63788a;font-size:13px}
-textarea{min-height:90px;resize:vertical}
-hr{border:0;border-top:1px solid #e2e8ee;margin:18px 0}
-@media(max-width:480px){.card{padding:16px}nav button{padding:10px 12px;font-size:14px}}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef4fa;
+  color: #18304b;
+}
+
+header {
+  background: #06345c;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 { margin: 0; font-size: 29px; }
+
+nav {
+  background: #075a9c;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px;
+  display: inline-block;
+}
+
+section {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #064b80;
+  text-align: center;
+}
+
+.hero {
+  text-align: center;
+  background: #dceeff;
+  padding: 30px 15px;
+  border-radius: 10px;
+}
+
+button {
+  background: #075a9c;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 18px;
+  margin: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled { background: #888; }
+
+.quiz-question {
+  background: #f4f8fc;
+  border: 1px solid #cbd9e8;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.quiz-question p { font-weight: bold; }
+
+.quiz-option {
+  display: block;
+  padding: 9px;
+  cursor: pointer;
+}
+
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+
+#result {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+footer {
+  background: #06345c;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@media(max-width:600px) {
+  section { margin: 12px; padding: 15px; }
+  header h1 { font-size: 24px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>ANTONY RAJ MARINE</h1>
-  <p>GP RATING ONLINE EXAMINATION ACADEMY</p>
+  <p>GP Rating Learning & Practice</p>
 </header>
+
 <nav>
-  <button onclick="showPage('home')">Home</button>
-  <button class="secondary" onclick="showPage('history')">My Results</button>
-  <button class="secondary" onclick="showPage('admin')">Admin</button>
+  <a href="#home">Home</a>
+  <a href="#learning">Learning</a>
+  <a href="#exam">Online Exam</a>
 </nav>
-<main>
-<section id="home" class="page">
-  <div class="card">
-    <h2>Welcome to GP Rating Exam Practice</h2>
-    <p>Practise maritime subjects with multiple-choice questions, a timed test and instant results.</p>
-    <label for="studentName">Student name</label>
-    <input class="field" id="studentName" placeholder="Enter your name" maxlength="50">
-    <div class="notice">Practice material for learning. These are not official examination questions or a guarantee of passing.</div>
-  </div>
-  <div class="card">
-    <h2>Select your subject</h2>
-    <div class="grid" id="subjects"></div>
+
+<section id="home">
+  <div class="hero">
+    <h2>Welcome to Antony Raj Marine</h2>
+    <p>Learn, practise and prepare for your Marine career.</p>
+    <a href="#exam">
+      <button type="button">Start Online Exam</button>
+    </a>
   </div>
 </section>
 
-<section id="exam" class="page hidden">
-  <div class="card">
-    <div class="topline"><span id="examTitle">Exam</span><span class="timer" id="timer">30:00</span></div>
-    <p class="muted" id="progress"></p>
-    <div class="questionnav" id="questionNav"></div>
-    <hr>
-    <h2 id="questionText"></h2>
-    <div id="answers"></div>
-    <div class="row">
-      <button class="secondary" id="prevBtn" onclick="moveQuestion(-1)">Previous</button>
-      <button id="nextBtn" onclick="moveQuestion(1)">Next</button>
-    </div>
-    <button class="danger" style="width:100%;margin-top:12px" onclick="submitExam(false)">Submit examination</button>
+<section id="learning">
+  <h2>GP Rating Learning</h2>
+  <h3>Marine Engine Room</h3>
+  <p>Study marine engineering basics, ship machinery, engine room equipment, safety and maintenance.</p>
+
+  <h3>Important Learning Topics</h3>
+  <ul>
+    <li>Marine Engineering Knowledge</li>
+    <li>Ship Safety and Fire Fighting</li>
+    <li>Marine Diesel Engines</li>
+    <li>Pumps and Valves</li>
+    <li>Electrical Equipment</li>
+    <li>Engine Room Maintenance</li>
+  </ul>
+</section>
+
+<section id="exam">
+  <h2>Marine Engine Room - Online Practice Exam</h2>
+
+  <p id="question-count">Choose your question paper.</p>
+
+  <div style="text-align:center">
+    <button type="button" id="set1">Set 1</button>
+    <button type="button" id="set2">Set 2</button>
   </div>
-</section>
-
-<section id="result" class="page hidden">
-  <div class="card">
-    <h2>Examination Result</h2>
-    <div id="scoreBox"></div>
-    <button onclick="showPage('home')">Back to subjects</button>
-    <button class="secondary" onclick="showPage('history')">View result history</button>
-  </div>
-  <div class="card"><h2>Answer review</h2><div id="review"></div></div>
-</section>
-
-<section id="history" class="page hidden">
-  <div class="card"><h2>My Results</h2><div id="historyList"></div></div>
-</section>
-
-<section id="admin" class="page hidden">
-  <div class="card">
-    <h2>Admin question manager</h2>
-    <p class="notice">Demo-only protection: the password below is stored in this page's JavaScript and is not secure. Do not use this version for confidential data or real student accounts.</p>
-    <div id="adminLogin">
-      <label for="adminPassword">Admin password</label>
-      <input class="field" id="adminPassword" type="password" placeholder="Enter demo password">
-      <button onclick="adminUnlock()">Unlock admin</button>
-      <p class="muted">Demo password: marine123</p>
-    </div>
-    <div id="adminPanel" class="hidden">
-      <label for="newSubject">Subject</label>
-      <select class="field" id="newSubject">
-        <option>Marine Engineering (MEK)</option><option>Navigation</option><option>Seamanship</option><option>Marine Safety</option><option>English</option><option>General Knowledge</option><option>MARPOL and OWS</option>
-      </select>
-      <label for="newQuestion">Question</label><textarea class="field" id="newQuestion" placeholder="Type the question"></textarea>
-      <label>Option A</label><input class="field" id="opt0" placeholder="Option A">
-      <label>Option B</label><input class="field" id="opt1" placeholder="Option B">
-      <label>Option C</label><input class="field" id="opt2" placeholder="Option C">
-      <label>Option D</label><input class="field" id="opt3" placeholder="Option D">
-      <label for="rightAnswer">Correct option</label>
-      <select class="field" id="rightAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
-      <label for="explanation">Explanation</label><textarea class="field" id="explanation" placeholder="Explain the correct answer"></textarea>
-      <button onclick="addQuestion()">Add question</button>
-      <button class="secondary" onclick="exportData()">Export questions backup</button>
-      <label for="importFile">Import questions backup (JSON)</label><input class="field" id="importFile" type="file" accept=".json,application/json" onchange="importData(event)">
-      <p id="adminMessage" class="muted"></p>
-      <hr><h3>Questions currently saved</h3><div id="questionCount"></div>
-    </div>
-  </div>
-</section>
-</main>
-<footer>ANTONY RAJ MARINE · GP Rating Learning & Practice</footer>
-
-<script>
-const defaultQuestions = {
- "Marine Engineering (MEK)":[
-  {q:"What is the main function of a diesel engine?",o:["Convert heat energy into mechanical energy","Produce fresh water","Separate oil from water","Measure pressure"],a:0,e:"A diesel engine converts the energy released by fuel combustion into mechanical work."},
-  {q:"What is the purpose of lubricating oil?",o:["Increase friction","Reduce friction and wear","Increase fuel consumption","Cool the accommodation"],a:1,e:"Lubricating oil forms a film between moving parts to reduce friction and wear."},
-  {q:"What does OWS stand for?",o:["Open Water System","Oil Water Separator","Oil Working Station","Oxygen Warning System"],a:1,e:"OWS means Oil Water Separator. It treats oily bilge water before any permitted discharge."},
-  {q:"Which instrument measures pressure?",o:["Thermometer","Tachometer","Pressure gauge","Hydrometer"],a:2,e:"A pressure gauge measures the pressure of a liquid or gas."},
-  {q:"What is the purpose of a cooling system in an engine?",o:["Prevent excessive temperature","Increase friction","Remove lubricating oil","Stop fuel injection"],a:0,e:"The cooling system removes excess heat and keeps engine temperatures within operating limits."}
- ],
- "Navigation":[
-  {q:"What does a nautical chart show?",o:["Only weather","Navigational information for an area","Engine spare parts","Crew wages"],a:1,e:"A nautical chart provides information such as depths, hazards, coastlines and aids to navigation."},
-  {q:"How many degrees are there in a full compass circle?",o:["90","180","270","360"],a:3,e:"A complete circle contains 360 degrees."}
- ],
- "Seamanship":[
-  {q:"What is a bowline commonly used to make?",o:["A fixed loop","A splice","A knot that cannot be untied","A metal joint"],a:0,e:"A bowline forms a fixed loop that does not readily slip."},
-  {q:"What is the forward end of a ship called?",o:["Stern","Bow","Beam","Keel"],a:1,e:"The bow is the forward end of a vessel."}
- ],
- "Marine Safety":[
-  {q:"What does PPE stand for?",o:["Personal Protective Equipment","Primary Power Engine","Port Protection Entry","Personal Passenger Entry"],a:0,e:"PPE means Personal Protective Equipment."},
-  {q:"What is the first priority when discovering a fire?",o:["Hide the fire","Raise the alarm","Open all doors","Ignore it"],a:1,e:"Raise the alarm immediately and follow the ship's emergency procedures."}
- ],
- "English":[
-  {q:"Choose the correct plural of '船' (ship).",o:["Ships","Shipies","Ship's","Ship"],a:0,e:"The usual plural of ship is ships."},
-  {q:"Choose the correct sentence.",o:["He go to deck.","He goes to deck.","He going deck.","He gone to deck."],a:1,e:"With he/she/it in the simple present, the verb normally takes -s or -es."}
- ],
- "General Knowledge":[
-  {q:"What is the capital of India?",o:["Mumbai","Chennai","New Delhi","Kolkata"],a:2,e:"New Delhi is the capital of India."}
- ],
- "MARPOL and OWS":[
-  {q:"What is the main purpose of MARPOL?",o:["Prevent pollution from ships","Regulate crew salaries","Measure ship speed","Control passenger tickets"],a:0,e:"MARPOL is the International Convention for the Prevention of Pollution from Ships."},
-  {q:"What does the 15 ppm alarm relate to?",o:["Oily water discharge monitoring","Fresh water temperature","Engine speed","Fire detection"],a:0,e:"The 15 ppm bilge alarm monitors oil content in machinery-space bilge water in accordance with applicable requirements."}
- ]
-};
-
-const STORAGE_QUESTIONS="arm_questions_v1", STORAGE_RESULTS="arm_results_v1";
-let bank=loadBank(), activeSubject="", activeQuestions=[], current=0, chosen=[], remaining=1800, interval=null, finished=false;
-function loadBank(){try{return JSON.parse(localStorage.getItem(STORAGE_QUESTIONS))||structuredClone(defaultQuestions)}catch(e){return JSON.parse(JSON.stringify(defaultQuestions))}}
-function saveBank(){localStorage.setItem(STORAGE_QUESTIONS,JSON.stringify(bank))}
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- if(id==="history")renderHistory();
- if(id==="home")renderSubjects();
- if(id==="admin")document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";
- window.scrollTo(0,0);
-}
-function renderSubjects(){
- const box=document.getElementById("subjects");box.innerHTML="";
- Object.keys(bank).forEach(subject=>{
-  const b=document.createElement("button");b.className="subject";
-  b.innerHTML="<strong>"+escapeHTML(subject)+"</strong><span>"+bank[subject].length+" practice questions</span>";
-  b.onclick=()=>startExam(subject);box.appendChild(b);
- });
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function startExam(subject){
- const name=document.getElementById("studentName").value.trim();
- if(!name){alert("Please enter your name first.");document.getElementById("studentName").focus();return}
- if(!bank[subject]||!bank[subject].length){alert("No questions have been added to this subject yet.");return}
- activeSubject=subject;activeQuestions=bank[subject].map(q=>({...q}));current=0;chosen=Array(activeQuestions.length).fill(null);remaining=1800;finished=false;
- document.getElementById("examTitle").textContent=subject;
- showPage("exam");renderQuestion();startClock();
-}
-function startClock(){
- clearInterval(interval);updateClock();
- interval=setInterval(()=>{remaining--;updateClock();if(remaining<=0)submitExam(true)},1000);
-}
-function updateClock(){document.getElementById("timer").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")}
-function renderQuestion(){
- const q=activeQuestions[current];
- document.getElementById("progress").textContent="Question "+(current+1)+" of "+activeQuestions.length+" · "+chosen.filter(x=>x!==null).length+" answered";
- document.getElementById("questionText").textContent=q.q;
- document.getElementById("answers").innerHTML="";
- q.o.forEach((opt,i)=>{
-  const label=document.createElement("label");label.className="option";
-  const input=document.createElement("input");input.type="radio";input.name="answer";input.checked=chosen[current]===i;
-  input.onchange=()=>{chosen[current]=i;renderQuestionNav();document.getElementById("progress").textContent="Question "+(current+1)+" of "+activeQuestions.length+" · "+chosen.filter(x=>x!==null).length+" answered"};
-  label.append(input,document.createTextNode(opt));document.getElementById("answers").appendChild(label);
- });
- document.getElementById("prevBtn").disabled=current===0;
- document.getElementById("nextBtn").textContent=current===activeQuestions.length-1?"Last question":"Next";
- renderQuestionNav();
-}
-function renderQuestionNav(){
- const nav=document.getElementById("questionNav");nav.innerHTML="";
- chosen.forEach((a,i)=>{const b=document.createElement("button");b.className=a===null?"secondary":"";b.textContent=i+1;b.onclick=()=>{current=i;renderQuestion()};nav.appendChild(b)});
-}
-function moveQuestion(delta){current=Math.max(0,Math.min(activeQuestions.length-1,current+delta));renderQuestion()}
-function submitExam(auto){
- if(finished)return;
- const unanswered=chosen.filter(x=>x===null).length;
- if(!auto&&!confirm("Submit your exam now? Unanswered questions: "+unanswered))return;
- finished=true;clearInterval(interval);
- let score=0;activeQuestions.forEach((q,i)=>{if(chosen[i]===q.a)score++});
- const pct=Math.round(score/activeQuestions.length*100);
- const record={name:document.getElementById("studentName").value.trim(),subject:activeSubject,score,total:activeQuestions.length,percentage:pct,date:new Date().toLocaleString()};
- const records=JSON.parse(localStorage.getItem(STORAGE_RESULTS)||"[]");records.unshift(record);localStorage.setItem(STORAGE_RESULTS,JSON.stringify(records.slice(0,100)));
- document.getElementById("scoreBox").innerHTML="<h1>"+score+" / "+activeQuestions.length+"</h1><h3>"+pct+"%</h3><p>"+(auto?"Time is over. Your exam was submitted automatically.":"Exam submitted successfully.")+"</p><p>Student: "+escapeHTML(record.name)+"</p><p>Subject: "+escapeHTML(activeSubject)+"</p>";
- document.getElementById("review").innerHTML=activeQuestions.map((q,i)=>"<div><b>"+(i+1)+". "+escapeHTML(q.q)+"</b><p>Your answer: "+(chosen[i]===null?"Not answered":escapeHTML(q.o[chosen[i]]))+"</p><p class='"+(chosen[i]===q.a?"correct":"wrong")+"'>Correct answer: "+escapeHTML(q.o[q.a])+"</p><p>Explanation: "+escapeHTML(q.e||"No explanation provided.")+"</p></div><hr>").join("");
- showPage("result");
-}
-function renderHistory(){
- const records=JSON.parse(localStorage.getItem(STORAGE_RESULTS)||"[]"),box=document.getElementById("historyList");
- box.innerHTML=records.length?records.map(r=>"<div class='card'><b>"+escapeHTML(r.name)+"</b><p>"+escapeHTML(r.subject)+"</p><p>Score: "+r.score+"/"+r.total+" ("+r.percentage+"%)</p><small>"+escapeHTML(r.date)+"</small></div>").join(""):"<p>No results yet. Complete a practice exam to see your results here.</p>";
-}
-function adminUnlock(){
- if(document.getElementById("adminPassword").value==="marine123"){
-  document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";
- }else alert("Incorrect demo password.");
-}
-function countQuestions(){return Object.values(bank).reduce((n,a)=>n+a.length,0)}
-function addQuestion(){
- const subject=document.getElementById("newSubject").value,q=document.getElementById("newQuestion").value.trim(),o=[0,1,2,3].map(i=>document.getElementById("opt"+i).value.trim()),a=Number(document.getElementById("rightAnswer").value),e=document.getElementById("explanation").value.trim();
- if(!q||o.some(x=>!x)){alert("Please fill in the question and all four options.");return}
- if(!bank[subject])bank[subject]=[];
- bank[subject].push({q,o,a,e});saveBank();document.getElementById("adminMessage").textContent="Question added successfully.";
- document.getElementById("newQuestion").value="";[0,1,2,3].forEach(i=>document.getElementById("opt"+i).value="");document.getElementById("explanation").value="";
- document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";renderSubjects();
-}
-function exportData(){
- const blob=new Blob([JSON.stringify(bank,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="antony-raj-marine-questions.json";a.click();URL.revokeObjectURL(url);
-}
-function importData(event){
- const file=event.target.files[0];if(!file)return;const reader=new FileReader();
- reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data!=="object")throw Error();bank=data;saveBank();renderSubjects();document.getElementById("questionCount").textContent=countQuestions()+" questions saved on this device";document.getElementById("adminMessage").textContent="Question backup imported."}catch(e){alert("Could not read this JSON question backup.")}};
- reader.readAsText(file);
-}
-renderSubjects();
-</script>
-  
-<section id="marine-exam">
-  <h2>Marine Engine Room - Practice Exam</h2>
-  <p>Choose the correct answer for each question.</p>
 
   <div id="questions"></div>
 
-  <button onclick="submitExam()">Submit Exam</button>
-  <button onclick="restartExam()">Try Again</button>
+  <div style="text-align:center">
+    <button type="button" id="submit">Submit Exam</button>
+    <button type="button" id="restart">Try Again</button>
+  </div>
 
   <div id="result"></div>
 </section>
 
-<style>
-#marine-exam {
-  max-width: 800px;
-  margin: 20px auto;
-  padding: 20px;
-  background: #f2f8ff;
-  border-radius: 12px;
-  font-family: Arial, sans-serif;
-  color: #172b4d;
-}
-
-#marine-exam h2 {
-  text-align: center;
-  color: #064b80;
-}
-
-.question {
-  background: white;
-  padding: 15px;
-  margin: 15px 0;
-  border-radius: 8px;
-  border: 1px solid #cbd9e8;
-}
-
-.question p {
-  font-weight: bold;
-}
-
-.option {
-  display: block;
-  padding: 8px;
-  cursor: pointer;
-}
-
-#marine-exam button {
-  padding: 12px 20px;
-  margin: 8px 4px;
-  background: #075a9c;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-#marine-exam button:hover {
-  background: #003d70;
-}
-
-.correct {
-  color: green;
-  font-weight: bold;
-}
-
-.wrong {
-  color: red;
-  font-weight: bold;
-}
-
-#result {
-  margin-top: 20px;
-  font-size: 20px;
-  font-weight: bold;
-  text-align: center;
-}
-</style>
+<footer>
+  ANTONY RAJ MARINE · GP Rating Learning & Practice
+</footer>
 
 <script>
-const examQuestions = [
+(function () {
+
+const set1Questions = [
   {
     q: "Boiler is related to",
-    options: [
-      "Steam Generation",
-      "Human waste",
-      "Storing Vegetables",
-      "Steering"
-    ],
+    options: ["Steam Generation", "Human waste", "Storing Vegetables", "Steering"],
     answer: 0
   },
   {
-    q: "Which of the following is bottom most part of a diesel engine?",
-    options: [
-      "Connecting Rod",
-      "Piston",
-      "Turbo charger",
-      "Exhaust valve"
-    ],
-    answer: 0
-  },
-  {
-    q: "Main Engine is part of the",
-    options: [
-      "Ballast",
-      "Electrical",
-      "Propulsion",
-      "Bilge"
-    ],
-    answer: 2
-  },
-  {
-    q: "Domestic Fridge is related to",
-    options: [
-      "Human waste",
-      "Steering",
-      "Starting of Main Engine",
-      "Storing Vegetables"
-    ],
-    answer: 3
-  },
-  {
-    q: "Which of the following is top most part of a diesel engine?",
-    options: [
-      "Piston",
-      "Cylinder head",
-      "Crank shaft",
-      "Crankcase door"
-    ],
+    q: "Which instrument measures pressure?",
+    options: ["Thermometer", "Pressure gauge", "Hydrometer", "Tachometer"],
     answer: 1
   },
   {
-    q: "Which of the following is lower most part of a diesel engine?",
-    options: [
-      "Turbo charger",
-      "Exhaust valve",
-      "Bed plate",
-      "Piston"
-    ],
-    answer: 2
+    q: "What is the main function of lubricating oil?",
+    options: ["Increase friction", "Reduce friction", "Produce steam", "Produce fuel"],
+    answer: 1
   },
   {
-    q: "Which of the following is within the engine room?",
-    options: [
-      "Paint storage room",
-      "CO2 Room",
-      "Cargo pump room",
-      "Purifiers room"
-    ],
-    answer: 3
+    q: "Which component converts reciprocating motion into rotary motion?",
+    options: ["Crankshaft", "Cylinder head", "Fuel injector", "Air filter"],
+    answer: 0
   },
   {
-    q: "Which of the following is not within the engine room?",
-    options: [
-      "Fresh water generator",
-      "Fire pump",
-      "Fridge room",
-      "Refrigeration machinery"
-    ],
+    q: "Safety shoes protect the",
+    options: ["Hands", "Eyes", "Feet", "Ears"],
     answer: 2
   }
 ];
 
+const set2Questions = [
+  {
+    q: "Oil cargo is discharged from tankers using",
+    options: ["Screw pump", "Vane type pump", "Centrifugal pump", "Gear pump"],
     answer: 2
   },
   {
-    q: "Hand gloves are utilized to protect which part?",
-    options: ["Feet", "Hands", "Face", "Body"],
+    q: "Which instrument measures steam pressure in a boiler?",
+    options: ["Sight glass", "Pressure gauge", "Depth gauge", "Pressure regulator"],
     answer: 1
   },
   {
-    q: "A tap is used to make internal threads inside a drilled hole.",
-    options: ["True", "False", "None of the above", "Vague"],
+    q: "The purpose of a relief valve is",
+    options: ["Safety", "Fuel inlet", "Compress air", "Fresh air intake"],
     answer: 0
   },
   {
-    q: "Your safety onboard is partly your own responsibility.",
-    options: ["False", "True", "None of the above", "Vague"],
+    q: "Turning gear on a main engine is provided for",
+    options: ["Releasing fuel", "Turning the engine during maintenance", "Cooling the engine", "Starting the boiler"],
     answer: 1
   },
   {
-    q: "Cuts are caused by:",
-    options: ["Hammers", "Blunt chisels", "Sharp objects", "Flat spanners"],
-    answer: 2
-  },
-  {
-    q: "Welding can damage your eyesight if it is not done with proper protection.",
-    options: ["True", "False", "None of the above", "Vague"],
+    q: "Which part of a diesel engine moves inside the cylinder?",
+    options: ["Piston", "Flywheel", "Bedplate", "Camshaft"],
     answer: 0
-  },
-  {
-    q: "A stud has:",
-    options: ["Threads at both ends", "Double pitch threads", "A hexagonal head and thread at the other end", "Threads at one end with a slot at the other end"],
-    answer: 0
-  },
-  {
-    q: "You do not need a hot work permit before doing hot work.",
-    options: ["True", "False", "None of the above", "Vague"],
-    answer: 1
-  },
-  {
-    q: "One inch is equal to how many centimetres?",
-    options: ["25.4", "254", "2.54", "2540"],
-    answer: 2
-  },
-  {
-    q: "You can use the following tool for lifting heavy parts.",
-    options: ["True", "False", "None of the above", "Vague"],
-    answer: 0
-  },
-  {
-    q: "Ear muffs will protect which part?",
-    options: ["Eyes", "Hands", "Feet", "Ears"],
-    answer: 3
-  },
-  {
-    q: "Which item should be used to protect the nose, mouth and face?",
-    options: ["Hand gloves", "Safety goggles", "Safety shoes", "Face shield"],
-    answer: 3
-  },
-  {
-    q: "A boiler suit is utilized to protect which part?",
-    options: ["Nose and mouth", "Body", "Head", "Feet"],
-    answer: 1
-  },
-  {
-    q: "What is the most likely accident when working with sharp tools?",
-    options: ["Falls", "Cuts", "Head injury", "Suffocation"],
-    answer: 1
-  },
-  {
-    q: "You cannot use a boiler suit to protect your body from harm.",
-    options: ["False", "True", "None of the above", "Vague"],
-    answer: 0
-  },
-  {
-    q: "When a senior officer asks you to perform a dangerous task without proper safety measures, you must say no.",
-    options: ["True", "False", "None of the above", "Vague"],
-    answer: 0
-  },
-  let currentSet = 1;
-  function selectSet(setNumber) {
-  currentSet = setNumber;
-  loadQuestions();
-}
-   
-  const set2Questions = [
-{
-  q: "The unit of Temperature is",
-  options: ["Kg/cm2 or Bar", "Degree Centigrade", "Cubic meters or Liters", "Kilowatt"],
-  answer: 1
-},
-{
-  q: "Air Compressor is part of which system?",
-  options: ["Ballast", "Electrical", "Fuel oil", "Compressed air"],
-  answer: 3
-},
-{
-  q: "Reciprocating Pump is a part of which system?",
-  options: ["Bilge", "Fuel oil", "Propulsion", "Ballast"],
-  answer: 0
-},
-{
-  q: "Air compressor is related to which operation?",
-  options: ["Human waste", "Storing Vegetables", "Steering", "Starting of Main Engine"],
-  answer: 3
-},
-{
-  q: "Most common use of Cock is",
-  options: ["Steam line", "Ballast line", "Gauge glass", "Deck water line"],
-  answer: 2
-},
-{
-  q: "Levers/Handles are an actuator for",
-  options: ["Gate Valve", "Safety Valve", "Butterfly Valve / Ball Valve", "Globe Valve"],
-  answer: 2
-},
-{
-  q: "Most common use of Fire hydrant is",
-  options: ["Steam line", "Deck water line", "Ballast line", "Gauge glass"],
-  answer: 1
-},
-{
-  q: "Which of the following is NOT a type of pump?",
-  options: ["Gear", "Non-return", "Reciprocating", "Screw"],
-  answer: 1
-},
-  
-{
-  q: "Main Engine is part of which system?",
-  options: ["Ballast", "Electrical", "Bilge", "Propulsion"],
-  answer: 3
-},
-{
-  q: "The unit of Power is",
-  options: ["Minutes", "Kilowatt", "Cubic meters or Liters", "Kg/cm2 or Bar"],
-  answer: 1
-},
-{
-  q: "The unit of Sounding is",
-  options: ["Minutes", "Meters and Centimeters", "Kilowatt", "Ampere"],
-  answer: 1
-},
-{
-  q: "Most common use of Non Return valve is",
-  options: ["Bilge line", "Steam line", "Gauge glass", "Ballast line"],
-  answer: 1
-},
-{
-  q: "The Function of a Centrifugal Separator is to",
-  options: ["Trap solid particles", "Separate solid and liquids", "Pressurize liquids", "Pressurize air or gases"],
-  answer: 1
-},
-{
-  q: "Hellsaw pump is used in",
-  options: ["Steering gear system", "Main engine", "Boiler", "Incinerator"],
-  answer: 2
-},
-{
-  q: "How many gauge glasses are provided on an oil-fired boiler?",
-  options: ["One Remote type", "One Electronic type", "Two glass type", "One glass type"],
-  answer: 2
-},
-  
-{
-  q: "Which instrument is used for measuring Length?",
-  options: ["Thermometer", "Steel scale", "Micrometer", "Depth gauge"],
-  answer: 1
-},
-{
-  q: "Purifier is a part of which system?",
-  options: ["Bilge", "Fuel oil", "Ballast", "Propulsion"],
-  answer: 1
-},
-{
-  q: "What is the main function of a Purifier on a ship?",
-  options: ["Purify fuels and lubricating oils", "Clean air before it enters diesel engine", "Remove human waste", "Clean bilge and ballast water"],
-  answer: 0
-},
-{
-  q: "What is the function of valves?",
-  options: ["Ventilation", "Store air", "Remove solid impurities from liquids", "Control flow"],
-  answer: 3
-},
-{
-  q: "Springs are an actuator for",
-  options: ["Ball Valve", "Turbo Charger", "Gate Valve", "Safety Valve"],
-  answer: 3
-},
-{
-  q: "Bar is a unit of",
-  options: ["Pressure", "Temperature", "Length", "Mass"],
-  answer: 0
-},
-{
-  q: "Fresh Water Generator is related to",
-  options: ["Starting of Main Engine", "Storing Vegetables", "Evaporator", "Steering"],
-  answer: 2
-},
-{
-  q: "Hydraulic devices are an actuator for",
-  options: ["Ball Valve", "Exhaust Valve", "Relief Valves", "Safety Valve"],
-  answer: 2
-},
-{
-  q: "Most common use of Butterfly Valve is",
-  options: ["Steam line", "Gauge glass", "Ballast line", "Deck water line"],
-  answer: 2
-},
-{
-  q: "What is the function of an Air Bottle?",
-  options: ["Ventilation", "Cooling or heating", "Store air", "Control flow"],
-  answer: 2
-},
-{
-  q: "Boiler is a part of which system?",
-  options: ["Propulsion", "Steam generation and distribution", "Ballast", "Bilge"],
-  answer: 1
-},
-{
-  q: "What is the unit of Tank Capacity?",
-  options: ["Minutes", "Kg/cm2 or Bar", "Cubic meters or Liters", "Kilowatt"],
-  answer: 2
-},
-{
-  q: "How many safety valves are provided on a steam boiler?",
-  options: ["Three", "Four", "Two", "One"],
-  answer: 2
-},
-{
-  q: "Which instrument is used for centering an object on the lathe chuck?",
-  options: ["Vernier Callipers", "Micrometer", "Steel Scale", "Dial Gauge"],
-  answer: 3
-},
-    
-{
-  q: "Which instrument is used for measuring propeller drop?",
-  options: ["Micrometer", "Depth gauge", "Poker gauge", "Dual pressure gauge"],
-  answer: 2
-},
-{
-  q: "Which of the following is NOT the job of an Engine Room Rating?",
-  options: ["Operate main engine", "Assist in watch keeping", "Painting Engine Room", "Assist in maintenance work"],
-  answer: 0
-},
-{
-  q: "What is the function of a Level Gauge?",
-  options: ["Pressurize liquids", "Separate solid and liquids", "Indicate pressure", "Indicate level"],
-  answer: 3
-},
-{
-  q: "Oil cargo is discharged from tankers using",
-  options: ["Screw pump", "Vane type pump", "Centrifugal pump", "Gear pump"],
-  answer: 2
-},
-{
-  q: "Which instrument is used for measuring steam pressure in a boiler?",
-  options: ["Sight Glass", "Pressure gauge", "Depth gauge", "Pressure Regulator"],
-  answer: 1
-},
-{
-  q: "The welding arc length should be",
-  options: ["6.12 mm", "20 mm", "Equal to the diameter of the electrode", "Less than the diameter of the electrode"],
-  answer: 2
-},
-{
-  q: "Crankshaft in a Diesel engine",
-  options: ["Rotates in place", "Moves up and down", "Oscillates", "Stays in place"],
-  answer: 0
-},
-{
-  q: "Turning gear on main engine is provided for",
-  options: ["Releasing parts if jammed", "Turning the engine during overhaul", "Ensure turning of the propeller", "Remove exhaust gases from cylinders"],
-  answer: 1
-},
-{
-  q: "The purpose of Relief Valve on a generator engine is for",
-  options: ["Safety", "Fuel inlet", "Compress air", "Fresh air intake"],
-  answer: 0
-}
-    
+  }
 ];
+
+let currentSet = 1;
+let submitted = false;
+
+const container = document.getElementById("questions");
+const result = document.getElementById("result");
+const count = document.getElementById("question-count");
+
+function getQuestions() {
+  return currentSet === 1 ? set1Questions : set2Questions;
+}
+
 function loadQuestions() {
-  const container = document.getElementById("questions");
+  const questions = getQuestions();
+
   container.innerHTML = "";
+  result.innerHTML = "";
+  submitted = false;
 
-  const questions = currentSet === 1 ? examQuestions : set2Questions;
-questions.forEach((item, index) => {
-    let html = `
-      <div class="question" id="question${index}">
-        <p>${index + 1}. ${item.q}</p>
-    `;
+  count.textContent = "Set " + currentSet + " - Total Questions: " + questions.length;
 
-    item.options.forEach((option, i) => {
-      html += `
-        <label class="option">
-          <input type="radio" name="q${index}" value="${i}">
-          ${String.fromCharCode(65 + i)}. ${option}
-        </label>
-      `;
+  questions.forEach(function(item, index) {
+    const questionDiv = document.createElement("div");
+    questionDiv.className = "quiz-question";
+    questionDiv.id = "question" + index;
+
+    const questionText = document.createElement("p");
+    questionText.textContent = (index + 1) + ". " + item.q;
+    questionDiv.appendChild(questionText);
+
+    item.options.forEach(function(option, optionIndex) {
+      const label = document.createElement("label");
+      label.className = "quiz-option";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "q" + index;
+      radio.value = optionIndex;
+
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(
+        " " + String.fromCharCode(65 + optionIndex) + ". " + option
+      ));
+
+      questionDiv.appendChild(label);
     });
 
-    html += `<div id="feedback${index}"></div></div>`;
-    container.innerHTML += html;
+    const feedback = document.createElement("div");
+    feedback.id = "feedback" + index;
+    questionDiv.appendChild(feedback);
+
+    container.appendChild(questionDiv);
   });
 }
 
+function selectSet(number) {
+  currentSet = number;
+  loadQuestions();
+}
 
 function submitExam() {
+  if (submitted) return;
+
+  const questions = getQuestions();
   let score = 0;
 
-  const questions = currentSet === 1 ? examQuestions : set2Questions;
-
-  questions.forEach((item, index) => {
+  questions.forEach(function(item, index) {
     const selected = document.querySelector(
       'input[name="q' + index + '"]:checked'
     );
@@ -730,7 +307,7 @@ function submitExam() {
     const feedback = document.getElementById("feedback" + index);
     const question = document.getElementById("question" + index);
 
-    question.querySelectorAll("input").forEach(input => {
+    question.querySelectorAll("input").forEach(function(input) {
       input.disabled = true;
     });
 
@@ -745,715 +322,35 @@ function submitExam() {
     }
   });
 
-  document.getElementById("result").innerHTML =
+  const percentage = Math.round(score / questions.length * 100);
+
+  result.innerHTML =
     "Your Score: " + score + " / " + questions.length +
-    "<br>Percentage: " +
-    Math.round(score / questions.length * 100) + "%";
+    "<br>Percentage: " + percentage + "%";
+
+  submitted = true;
 }
 
 function restartExam() {
-  document.getElementById("result").innerHTML = "";
   loadQuestions();
 }
 
-loadQuestions();
-  
-  
-</script>
-  
-<section id="marine-exam">
-<h2>Marine Engine Room - Online Practice Exam</h2>
-<p>Total Questions: 70</p>
-<div id="questions"></div>
-<button onclick="selectSet(1)">Set 1</button>
-<button onclick="selectSet(2)">Set 2</button>
-<button onclick="submitExam()">Submit Exam</button>
-<button onclick="restartExam()">Try Again</button>
-<div id="result"></div>
-</section>
+document.getElementById("set1").addEventListener("click", function() {
+  selectSet(1);
+});
 
-<style>
-#marine-exam {
-max-width:850px;
-margin:20px auto;
-padding:18px;
-background:#f2f8ff;
-border-radius:12px;
-font-family:Arial,sans-serif;
-color:#172b4d;
-}
-#marine-exam h2 {
-text-align:center;
-color:#064b80;
-}
-#marine-exam .question {
-background:white;
-padding:15px;
-margin:15px 0;
-border-radius:8px;
-border:1px solid #cbd9e8;
-}
-#marine-exam .question p {font-weight:bold;}
-#marine-exam .option {
-display:block;
-padding:8px;
-cursor:pointer;
-}
-#marine-exam button {
-padding:12px 20px;
-margin:8px 4px;
-background:#075a9c;
-color:white;
-border:0;
-border-radius:6px;
-cursor:pointer;
-font-size:16px;
-}
-#marine-exam .correct {color:green;font-weight:bold;}
-#marine-exam .wrong {color:red;font-weight:bold;}
-#marine-exam #result {
-margin-top:20px;
-font-size:20px;
-font-weight:bold;
-text-align:center;
-}
-</style>
+document.getElementById("set2").addEventListener("click", function() {
+  selectSet(2);
+});
 
-<script>
-const exam setQuestions = [
+document.getElementById("submit").addEventListener("click", submitExam);
 
-{q:"Boiler is related to",o:["Steam Generation","Human waste","Storing Vegetables","Steering"],a:0},
-{q:"Which of the following is bottom most part of a diesel engine?",o:["Connecting Rod","Piston","Turbo charger","Exhaust valve"],a:0},
-{q:"Main Engine is part of the",o:["Ballast","Electrical","Propulsion","Bilge"],a:2},
-{q:"Domestic Fridge is related to",o:["Human waste","Steering","Starting of Main Engine","Storing Vegetables"],a:3},
-{q:"Which of the following is top most part of a diesel engine?",o:["Piston","Cylinder head","Crank shaft","Crankcase door"],a:1},
-{q:"Which of the following is lower most part of a diesel engine?",o:["Turbo charger","Exhaust valve","Bed plate","Piston"],a:2},
-{q:"Which of the following is within the engine room?",o:["Paint storage room","CO2 Room","Cargo pump room","Purifiers room"],a:3},
-{q:"Which of the following is not within the engine room?",o:["Fresh water generator","Fire pump","Fridge room","Refrigeration machinery"],a:2},
-
-{q:"Which of the following is not within the engine room?",o:["Boiler","Mooring winch","Air compressor","Generator engine"],a:1},
-{q:"Which of the following is not a job of an engine room rating?",o:["Assist in watchkeeping","Painting engine room","Assist in maintenance work","Operate main engine"],a:3},
-{q:"Which of the following is a job of an engine room rating?",o:["Start and stop engine","Overhaul air compressor","Assist in maintenance work","Report to bridge about engine condition"],a:2},
-{q:"Boiler is related to",o:["Storing Vegetables","Human waste","Steam Generation","Steering"],a:2},
-{q:"Sewage Treatment Plant is related to",o:["Starting of Main Engine","Steering","Human waste","Storing Vegetables"],a:2},
-
-{q:"A BOLT has",o:["Hexagonal head and threads at other end","Thread at both ends","Slotted head and threads at other end","Double pitch threads"],a:0},
-{q:"Cuts are caused by",o:["Flat spanners","Sharp objects","Hammers","Blunt chisels"],a:1},
-{q:"A DIE can be used to make threads on a pipe",o:["True","False"],a:0},
-{q:"For lifting a heavy load, you will use",o:["Eye bolt","Air Cylinder","Hydraulic Jack","Chain Block"],a:3},
-{q:"A TAP is used to make internal threads inside a drilled hole",o:["True","False"],a:0},
-{q:"A STUD has",o:["Threads at one end with a slot at the other end","Double pitch threads","Hexagonal head and thread at the other end","Thread at both ends"],a:3},
-
-{q:"The unit of Power is",o:["Cubic meters or Liters","Kilowatt","Minutes","Kg/cm2 or Bar"],a:1},
-{q:"The instrument needed for measuring length is",o:["Steel scale","Depth gauge","Thermometer","Micrometer"],a:0},
-{q:"The instrument used for measuring gearbox oil level is",o:["Micrometer","Depth gauge","Dual pressure gauge","Sight Glass"],a:3},
-{q:"Bar is a unit for",o:["Pressure","Temperature","Mass","Length"],a:0},
-{q:"Unit of electrical current is",o:["Ampere","Volt","Ohm","Watt"],a:0},
-{q:"Sounding tape is used for checking",o:["Length","Water level in the tank","Oil level in the gearbox","Noise level"],a:1},
-
-{q:"Which instrument is used for centering an object on the lathe chuck?",o:["Micrometer","Vernier callipers","Steel scale","Dial gauge"],a:3},
-{q:"Which instrument is used for measuring the diameter of a circular rod?",o:["Steel scale","Micrometer","Measuring tape","Dial gauge"],a:1},
-{q:"Pyrometers are commonly used for",o:["Exhaust temperature","Cooling water","Lubricating oils","Lubricating oil pressure"],a:0},
-{q:"The unit of Tank Capacity is",o:["Cubic meters or Liters","Kilowatt","Kg/cm2 or Bar","Minutes"],a:0},
-{q:"The unit of Temperature is",o:["Degree Centigrade","Kg/cm2 or Bar","Cubic meters or Liters","Kilowatt"],a:0},
-{q:"The function of a Level Gauge is to",o:["Indicate Level","Indicate pressure","Pressurize liquids","Separate solid and liquids"],a:0},
-{q:"Which instrument is used for measuring diameter?",o:["Micrometer","Dual pressure gauge","Depth gauge","Sight Glass"],a:0},
-{q:"The unit of Pressure is",o:["Cubic meters or Liters","Kg/cm2 or Bar","Minutes","Kilowatt"],a:1},
-{q:"The unit of Sounding is",o:["Meters and Centimeters","Kilowatt","Minutes","Ampere"],a:0},
-
-{q:"Most common use of Fire Hydrant is",o:["Gauge glass","Deck water line","Ballast line","Steam line"],a:1},
-{q:"The function of Valves is to",o:["Control Flow","Store Air","Ventilation","Remove Solid impurities from liquids"],a:0},
-{q:"The function of a Centrifugal Separator is to",o:["Pressurize liquids","Separate solid and liquids","Trap solid particles","Pressurize air or gases"],a:1},
-{q:"What maintenance task should be carried out on Diesel Generator Engine?",o:["Basket cleaning and wire mesh inspection","Cleaning, varnishing, baking and insulation check","Furnace and tubes cleaning and inspection","Cylinder head with inlet and exhaust valves overhaul and inspection"],a:3},
-{q:"Type of pump used for sea water cooling on board is",o:["Centrifugal pump","Reciprocating pump","Screw pump","Axial flow pump"],a:0},
-{q:"Impeller of centrifugal pump is fitted to",o:["A Shaft","A gland","The motor","The casing"],a:0},
-{q:"Fresh water generator is related to",o:["Evaporator","Steering","Storing Vegetables","Starting of Main Engine"],a:0},
-{q:"A cooler is a type of",o:["Compressor","Heat exchanger","Air conditioner","Machine"],a:1},
-{q:"Which of the following is not a type of Pump?",o:["Gear","Non return","Reciprocating","Screw"],a:1},
-{q:"Function of a pump is to",o:["Control flow of fluids","Purify fluids","Pressurize fluids","Inject fuel"],a:2},
-{q:"The exhaust gas economizer on a ship is a part of the",o:["Turbo charging","Oil fired boiler","Steam Generation System","Hot water system"],a:2},
-{q:"Most common use of Non Return valve is",o:["Ballast line","Bilge line","Gauge glass","Steam line"],a:1},
-{q:"The function of Heat Exchangers is to",o:["Store air","Pressurise fluids","Ventilation","Cooling or heating"],a:3},
-{q:"What maintenance task should be carried out on Filters?",o:["Furnace and tubes cleaning and inspection","Basket cleaning and wire mesh inspection","Cylinder head with inlet and exhaust valves overhaul and inspection","Cleaning, varnishing, baking and insulation check"],a:1},
-{q:"The function of Pumps is to",o:["Remove solid impurities from liquids","Control Flow","Pressurize Fluids","Ventilation"],a:2},
-{q:"On board ship a fire pump is a type of",o:["Centrifugal","Gear","Reciprocating","Screw"],a:0},
-{q:"Most common use of Butterfly valve is",o:["Steam line","Deck water line","Ballast line","Gauge glass"],a:2},
-{q:"Purifiers are related to",o:["Steering","Steam Generation","Oil","Evaporator"],a:2},
-{q:"On board ship a bilge pump is a type of",o:["Centrifugal Pump","Screw Pump","Gear Pump","Reciprocating Pump"],a:3},
-{q:"What maintenance task should be carried out on Oil fired Boilers?",o:["Cleaning, varnishing, baking and insulation check","Furnace and Tubes Cleaning and Inspection","Basket cleaning and wire mesh inspection"],a:1},
-{q:"Which instrument is used for measuring pressure in a boiler?",o:["Depth gauge","Pressure Regulator","Pressure gauge","Sight Glass"],a:2},
-{q:"A gear pump is most suited for",o:["Water","Gas","Oil","Air"],a:2},
-{q:"CAM OPERATED is an actuator for",o:["Gate Valve","Exhaust Valve","Safety Valve","Globe Valve"],a:1},
-{q:"Centrifugal Pump is a part of the",o:["Bilge","Propulsion","Fuel oil","Ballast"],a:3},
-{q:"Main function of a Purifier on a ship is to",o:["Clean bilge and ballast water before discharging","Purify fuels and lubricating oils","Remove human waste before discharging the water","Clean air before it enters diesel engine"],a:1},
-{q:"The function of a Valve is to",o:["Pressurize air or gases","Pressurize liquids","Indicate pressure","Control flow of liquids or gases"],a:3},
-{q:"What maintenance task should be carried out on Valves?",o:["Furnace and tubes cleaning and inspection","Inspection, grinding and gland packing renewal","Cylinder head with inlet and exhaust valves overhaul and inspection","Basket cleaning and wire mesh inspection"],a:1},
-{q:"Which of the following is used to check water level in the boiler?",o:["Blow down cock","Feed water valve","Indicator valve","Gauge glass"],a:3},
-{q:"What is the common name for item used for preventing leakage from between pipe flanges?",o:["Joint","Lagging","Washer","Packing"],a:0},
-{q:"SPRINGS is an actuator for",o:["Safety Valve","Gate Valve","Ball Valve","Turbo Charger"],a:0},
-{q:"Boiler is a part of the",o:["Bilge","Steam generation and distribution","Propulsion","Ballast"],a:1},
-{q:"Quick Closing Valves are fitted on",o:["Ballast tanks","Generator engine","Air Bottles","Fuel tanks"],a:3},
-{q:"Most common use of Spring loaded valve is",o:["CO2 line","Steam line","Pressure release","Deck water line"],a:2},
-{q:"Most common use of Globe valve is",o:["Gauge glass","Ballast line","Steam line","Deck water line"],a:2},
-{q:"The function of FILTERS is to",o:["Store Air","Remove Solid impurities from fuels","Ventilation","Control Flow"],a:1},
-{q:"LEVERS/HANDLES is an actuator for",o:["Safety Valve","Gate Valve","Globe Valve","Butterfly Valve / Ball Valve"],a:3}
-  
-];
-
-function loadQuestions() {
-  const container = document.getElementById("questions");
-  container.innerHTML = "";
-
-  examQuestions.forEach((item, index) => {
-    let html = `
-      <div class="question" id="question${index}">
-        <p>${index + 1}. ${item.q}</p>
-    `;
-
-    item.o.forEach((option, i) => {
-      html += `
-        <label class="option">
-          <input type="radio" name="q${index}" value="${i}">
-          ${String.fromCharCode(65 + i)}. ${option}
-        </label>
-      `;
-    });
-
-    html += `<div id="feedback${index}"></div></div>`;
-    container.innerHTML += html;
-  });
-}
-
-function submitExam() {
-  let score = 0;
-
-  examQuestions.forEach((item, index) => {
-    const selected = document.querySelector(
-      'input[name="q' + index + '"]:checked'
-    );
-
-    const feedback = document.getElementById("feedback" + index);
-
-    document.querySelectorAll(
-      'input[name="q' + index + '"]'
-    ).forEach(input => input.disabled = true);
-
-    if (selected && Number(selected.value) === item.a) {
-      score++;
-      feedback.innerHTML =
-        '<p class="correct">Correct Answer!</p>';
-    } else {
-      feedback.innerHTML =
-        '<p class="wrong">Wrong! Correct Answer: ' +
-        String.fromCharCode(65 + item.a) +
-        '. ' + item.o[item.a] + '</p>';
-    }
-  });
-
-  document.getElementById("result").innerHTML =
-    "Your Score: " + score + " / " + examQuestions.length +
-    "<br>Percentage: " +
-    Math.round(score / examQuestions.length * 100) + "%";
-}
-
-function restartExam() {
-  document.getElementById("result").innerHTML = "";
-  loadQuestions();
-}
+document.getElementById("restart").addEventListener("click", restartExam);
 
 loadQuestions();
+
+})();
 </script>
-  
-</script>
-  
+
 </body>
 </html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marine Engine Room Q&A</title>
-  <style>
-    :root {
-      --primary: #0f4c81;
-      --primary-light: #e8f1f8;
-      --text-dark: #1e293b;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --bg: #f8fafc;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-dark);
-      line-height: 1.6;
-      margin: 0;
-      padding: 20px;
-    }
-
-    .qa-container {
-      max-width: 850px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    .qa-header {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .qa-header h1 {
-      color: var(--primary);
-      margin-bottom: 8px;
-      font-size: 1.8rem;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 1rem;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 20px;
-      box-sizing: border-box;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-box:focus {
-      border-color: var(--primary);
-    }
-
-    .controls {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .btn {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: #d0e3f3;
-    }
-
-    details.qa-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    details.qa-item summary {
-      padding: 15px 18px;
-      font-weight: 600;
-      cursor: pointer;
-      background-color: #ffffff;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background-color 0.2s;
-    }
-
-    details.qa-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.qa-item summary:hover {
-      background-color: var(--primary-light);
-    }
-
-    details.qa-item summary::after {
-      content: "+";
-      font-size: 1.3rem;
-      color: var(--primary);
-      font-weight: bold;
-      margin-left: 12px;
-    }
-
-    details.qa-item[open] summary {
-      background-color: var(--primary-light);
-      color: var(--primary);
-      border-bottom: 1px solid var(--border);
-    }
-
-    details.qa-item[open] summary::after {
-      content: "−";
-    }
-
-    .qa-answer {
-      padding: 16px 20px;
-      color: var(--text-muted);
-      background-color: #ffffff;
-    }
-
-    .qa-answer ul, .qa-answer ol {
-      margin: 8px 0;
-      padding-left: 20px;
-    }
-
-    .qa-answer li {
-      margin-bottom: 5px;
-    }
-  </style>
-</head>
-<body>
-
-<div class="qa-container">
-  <div class="qa-header">
-    <h1>Marine Engine Room Questions & Answers</h1>
-    <p>Click any question to view the answer, or use the search bar to filter topics.</p>
-  </div>
-
-  <input type="text" id="searchInput" class="search-box" placeholder="Search questions or keywords (e.g., Boiler, Valve, MARPOL, Lathe)..." onkeyup="filterQA()">
-
-  <div class="controls">
-    <button class="btn" onclick="toggleAll(true)">Expand All</button>
-    <button class="btn" onclick="toggleAll(false)">Collapse All</button>
-  </div>
-
-  <div id="qaList">
-
-    <details class="qa-item">
-      <summary>1. What are the duties of the engine crew?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li>Assist ship engineers in routine maintenance and repair work.</li>
-          <li>Lubricate moving parts.</li>
-          <li>Clean parts and machinery spaces.</li>
-          <li>Operate and maintain pumps and valves.</li>
-          <li>Watchkeeping (checking parameters such as temperature, pressure, levels, and abnormalities).</li>
-          <li>Painting.</li>
-          <li>Look after Engine Room (ER) stores and spares.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>2. What is a machinery space?</summary>
-      <div class="qa-answer">Where machinery is fitted or kept.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>3. What is a system?</summary>
-      <div class="qa-answer">A group of machinery that supports ship operations (e.g., boiler, air compressor, fuel oil & lube oil system, cooling system, sewage system).</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>4. What is an engine?</summary>
-      <div class="qa-answer">An engine is a machine that converts any form of energy into mechanical energy.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>5. What is a machine?</summary>
-      <div class="qa-answer">A group of components assembled together to achieve a mechanical outcome.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>6. What types of engines are used on a ship?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>Two-Stroke (Main Engine):</strong> Used for ship movement or propulsion.</li>
-          <li><strong>Four-Stroke (Auxiliary Engine):</strong> Used to generate electricity on the ship.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>7. What machinery is found in the Engine Room and Workshop?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>Engine Room:</strong> Main engine, auxiliary engine, valves, pumps, boiler, incinerator, sewage plant, purifier.</li>
-          <li><strong>Workshop:</strong> Lathe machine, pedestal & hand drill machine, bench grinder, bending machine, welding machine.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>8. What emergency machinery is found in the Engine Room?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li>Emergency fire pump</li>
-          <li>Emergency generator</li>
-          <li>Fire detection system</li>
-          <li>Fire extinguishers (fixed and portable types)</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>9. What is an Emergency Escape?</summary>
-      <div class="qa-answer">It is a short route used in an emergency situation to escape immediately.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>10. What types of tools are used on a ship?</summary>
-      <div class="qa-answer">
-        Hand tools, measuring tools, and cutting tools:
-        <ul>
-          <li><strong>Hammers:</strong> Ball peen, straight peen, cross peen, soft, mallet, sledge, chipping, claw (used for striking, shaping, adjusting, and removing workpieces and parts).</li>
-          <li><strong>Chisels:</strong> Flat, diamond point, cross-cut, round nose, side cut (used for cutting and chipping metal pieces).</li>
-          <li><strong>Screwdrivers:</strong> Flat, Phillips, stubby, insulated, tester (used to tighten and loosen screws).</li>
-          <li><strong>Files:</strong> Flat (bastard, second cut, fine cut), round, half-round, triangular, square, needle (used for removing extra material).</li>
-          <li><strong>Hacksaws:</strong> Fixed & adjustable (forward teeth), hand, power, pipe cutter, hole saw (used for cutting metal rods, pipes, tubes, and cables).</li>
-          <li><strong>Punches:</strong> Hole, number, letter, center (used for marking out and locating centers).</li>
-          <li><strong>Vices:</strong> Bench, pipe, drill vice (used for holding workpieces, pipes, or tubes).</li>
-          <li><strong>Spanners:</strong> Open-ended (single & double-ended), ring spanner (double-ended, normal, special duty), combination (one side open, one side ring), adjustable (hook spanner), heavy-duty (slogging spanner), socket spanner (sockets, extension, universal joints, ratchet drive), pipe wrench, Allen key.</li>
-          <li><strong>Pliers:</strong> Combination, round nose, flat nose, snipe nose, circlip, insulated, multi-grip (used for holding, gripping, pulling, turning small parts, and twisting).</li>
-          <li><strong>Lifting Tackles & Devices:</strong> Eye bolts, wire slings, shackles, chains, hooks, pulley blocks, chain blocks, ratchet blocks, cranes (used for lifting and moving heavy objects).</li>
-          <li><strong>Measuring Tools:</strong> Try square, calipers, vernier caliper, micrometer, steel scale, sounding tape, measuring tapes, feeler gauge, thread gauges.</li>
-          <li><strong>Taps & Dies:</strong> Taps (taper, plug, bottoming with tap handle) for making internal threads; Die sets (die and ratchet handle) for making outer threads.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>11. What precautions should be taken when using tools?</summary>
-      <div class="qa-answer">Ensure tools are clean, oil- and grease-free, properly fitted and held during use, and always use the right tool for the job.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>12. What precautions should be taken while using lifting devices?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li>Check that the lifting gear's Safe Working Load (SWL) is sufficient for the object.</li>
-          <li>Check the condition of the lifting device—ensure moving parts are properly lubricated and chains are grease-free.</li>
-          <li>Make fast hooks and slings properly.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>13. What measurement units are used on a ship?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>Pressure:</strong> kg/cm² or Bar</li>
-          <li><strong>Temperature:</strong> Degrees Celsius (°C) or Centigrade</li>
-          <li><strong>Level:</strong> Meters, centimeters, millimeters (m, cm, mm)</li>
-          <li><strong>Tank Contents:</strong> Cubic meters, liters, or tonnes (m³, L, t)</li>
-          <li><strong>Weight:</strong> Kilograms (kg)</li>
-          <li><strong>Distance:</strong> Nautical Miles</li>
-          <li><strong>Ship Speed:</strong> Knots</li>
-          <li><strong>Current:</strong> Amperes (A)</li>
-          <li><strong>Voltage:</strong> Volts (V)</li>
-          <li><strong>Power:</strong> Watts, Kilowatts (W, kW)</li>
-          <li><strong>Frequency:</strong> Hertz (Hz)</li>
-          <li><strong>Revolutions:</strong> Revolutions Per Minute (RPM)</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>14. What instruments are found in the Engine Room?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>Thermometers:</strong> Pocket (vertical), scoop, pyrometer, infrared.</li>
-          <li><strong>Pressure Gauges:</strong> Pressure, compound, vacuum gauge.</li>
-          <li><strong>Electrical Indicators:</strong> Ammeter, voltmeter, power meter.</li>
-          <li><strong>Level Gauges:</strong> Gauge glass (tubular, reflection, bi-color type), sight glass, dipstick.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>15. Name the auxiliary equipment or machinery onboard.</summary>
-      <div class="qa-answer">
-        Valves & pumps, purifiers, boiler, air compressor, auxiliary generators, fresh water generator, sewage treatment plant, air conditioning, hydrophore, ER ventilation, incinerator, and cargo handling gear.
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>16. What is the function of valves?</summary>
-      <div class="qa-answer">Valves are used to control the flow of all liquids and air.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>17. What are the types of valves?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>Globe Valve (screw-type stop and non-return):</strong> Steam, air, water, oil lines.</li>
-          <li><strong>Gate Valve:</strong> Ballast line, cargo line, seawater line, bunker line.</li>
-          <li><strong>Butterfly Valve:</strong> Deck line, overboard discharge.</li>
-          <li><strong>Storm Valve:</strong> Accommodation overboard discharge.</li>
-          <li><strong>Cock Valve:</strong> Cargo line on chemical and oil tankers.</li>
-          <li><strong>Check Valve (one-direction flow):</strong> Overboard discharge, feed valve in boiler.</li>
-          <li><strong>Spring-Loaded Valve:</strong> Safety valve, relief valve.</li>
-          <li><strong>Solenoid Valve (automatic electric-operated):</strong> Water or oil lines.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>18. What are the parts of a Gate Valve?</summary>
-      <div class="qa-answer">Hand wheel, spindle, stuffing box, valve cover, valve disc, valve seat, and casing.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>19. What are the parts of a Globe Valve?</summary>
-      <div class="qa-answer">Hand wheel, yoke, yoke bush, gland, gland bolt, bonnet, gland packing, stem, stem nut, disc, disc seat, body, and flange.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>20. What types of pumps are used on a ship?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>Reciprocating Pump (Piston Type):</strong> Bilge pump.</li>
-          <li><strong>Gear Pump:</strong> Fuel oil and lube oil purposes.</li>
-          <li><strong>Screw Pump:</strong> Main engine lubrication & fuel oil transfer.</li>
-          <li><strong>Centrifugal Pump:</strong> Seawater and fresh water circulation, cargo pump on tankers.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>21. What is priming?</summary>
-      <div class="qa-answer">Priming is the process of removing air from a pump system (specifically a centrifugal pump).</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>22. What checks are done during a watch on pumps?</summary>
-      <div class="qa-answer">Check pressure, load (motor amps), vibration, leakage from glands or seals, and motor temperature.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>23. What are joints, gaskets, and packings?</summary>
-      <div class="qa-answer">Joints, gaskets, and packings are used to prevent leakages between two parts such as pipe flanges, valve covers, valve bodies, and cylinder heads.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>24. What materials are used to make joints, gaskets, and packings?</summary>
-      <div class="qa-answer">Rubber, compressed sheet, cork, felt, sponge, plastic, and thermal materials.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>25. What are the uses of oil onboard?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>As Fuel:</strong> Diesel, low-sulfur fuel oil, heavy fuel oil.</li>
-          <li><strong>As Lubrication:</strong> Main Engine, Auxiliary Engine, compressors, purifiers.</li>
-          <li><strong>As Power Transmission:</strong> Hydraulic operations, crane operations, mooring winches, windlass.</li>
-          <li><strong>As Heating Medium:</strong> Thermal oil heating systems.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>26. What types of filters are used onboard?</summary>
-      <div class="qa-answer">
-        Filters are used for fuel and lube oil cleaning:
-        <ul>
-          <li><strong>Strainer:</strong> For removing large solid particles.</li>
-          <li><strong>Auto-Clean Filter:</strong> For removing solid particles using self-cleaning features.</li>
-          <li><strong>Centrifugal Purifier:</strong> For removing tiny solid particles, water, and sludge.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>27. What is a Fresh Water Generator and what are its benefits?</summary>
-      <div class="qa-answer">
-        A fresh water generator produces fresh water from seawater by evaporation.
-        <ul>
-          <li><strong>Benefits:</strong> More cargo space, cost savings from not buying water, and a reliable supply of quality water for drinking, cooking, boiler feed, and Main Engine cooling.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>28. What is the use of a Hydrophore?</summary>
-      <div class="qa-answer">It is used for domestic water supply by pressurizing water tanks.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>29. What is a Boiler and what are its types?</summary>
-      <div class="qa-answer">
-        A boiler is used for steam generation. Steam is used for fuel oil heating, oil purification, domestic air and water heating, and cargo heating on oil tankers.
-        <ul>
-          <li><strong>Water Tube Type:</strong> High pressure.</li>
-          <li><strong>Smoke Tube Type:</strong> Low pressure.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>30. What are the Boiler Mountings?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li>2 Safety valves</li>
-          <li>2 Gauge glasses</li>
-          <li>Steam stop valve</li>
-          <li>Feed check valve</li>
-          <li>Pressure gauge</li>
-          <li>Blow-off cock</li>
-          <li>Manhole door</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>31. What checks are done during a watch on a boiler?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li>Water level in the boiler and hot well</li>
-          <li>Steam pressure</li>
-          <li>Leakages from joints</li>
-          <li>Feed pump operation</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>32. What is waste management (MARPOL color codes)?</summary>
-      <div class="qa-answer">
-        It is the management of waste materials according to MARPOL rules:
-        <ul>
-          <li><strong>Red:</strong> Plastic waste (land ashore)</li>
-          <li><strong>Green:</strong> Food waste</li>
-          <li><strong>Yellow:</strong> Incinerator ashes (land ashore)</li>
-          <li><strong>Blue:</strong> Operational waste (land ashore)</li>
-          <li><strong>Orange:</strong> Cooking oil (incinerate or land ashore)</li>
-          <li><strong>Grey:</strong> Domestic waste (incinerate or land ashore)</li>
-          <li><strong>Brown:</strong> Cargo residue</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>33. What is an Oily Water Separator (OWS)?</summary>
-      <div class="qa-answer">An OWS removes oil traces from bilge water. It is an essential machine under MARPOL rules; water discharge is allowed automatically by the monitoring system only if the oil content is below 15 PPM.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>34. What is a Sewage Plant?</summary>
-      <div class="qa-answer">It is a system fitted onboard according to MARPOL rules to treat and discharge human waste. It has 3 chambers: aeration chamber, settling chamber, and chlorination chamber.</div>
-    </details>
-
-    <details class="qa-item">
-      <summary>35. What is the composition of paint and its benefits?</summary>
-      <div class="qa-answer">
-        <ul>
-          <li><strong>Composition:</strong> Pigment, vehicle, drier, primer.</li>
-          <li><strong>Benefits:</strong> Prevents corrosion, stops direct contact with the atmosphere, and reduces repair work.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="qa-item">
-      <summary>36. How do you prepare a surface for painting?</summary>
-      <div class="qa-ans
