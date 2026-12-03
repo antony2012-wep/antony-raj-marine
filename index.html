@@ -331,35 +331,160 @@ const set1Questions = [
     answer: 0
   }
 ];
-  
+ 
 const set2Questions = [
   {
-    q: "Oil cargo is discharged from tankers using",
-    options: ["Screw pump", "Vane type pump", "Centrifugal pump", "Gear pump"],
+    q: "Which component is used to atomize fuel in a diesel engine?",
+    options: ["Fuel injector", "Piston ring", "Air filter", "Crankshaft"],
+    answer: 0
+  },
+  {
+    q: "What is the main function of a piston?",
+    options: ["Cool the engine", "Transmit gas pressure to the connecting rod", "Filter fuel", "Generate electricity"],
+    answer: 1
+  },
+  {
+    q: "Which part connects the piston to the crankshaft?",
+    options: ["Camshaft", "Connecting rod", "Cylinder liner", "Fuel pump"],
+    answer: 1
+  },
+  {
+    q: "Which component opens and closes the engine valves?",
+    options: ["Camshaft", "Flywheel", "Turbocharger", "Oil pump"],
+    answer: 0
+  },
+  {
+    q: "What is the function of a flywheel?",
+    options: ["Filter air", "Store rotational energy", "Cool lubricating oil", "Inject fuel"],
+    answer: 1
+  },
+  {
+    q: "Which instrument measures engine speed?",
+    options: ["Tachometer", "Barometer", "Hydrometer", "Pyrometer"],
+    answer: 0
+  },
+  {
+    q: "What does a lubricating oil filter remove?",
+    options: ["Salt", "Dirt and metal particles", "Oxygen", "Exhaust gas"],
+    answer: 1
+  },
+  {
+    q: "Which pump supplies lubricating oil under pressure?",
+    options: ["Bilge pump", "Lubricating oil pump", "Fire pump", "Ballast pump"],
+    answer: 1
+  },
+  {
+    q: "What is the purpose of a turbocharger?",
+    options: ["Increase air supplied to the engine", "Reduce fuel tank capacity", "Stop exhaust flow", "Cool the crankshaft"],
+    answer: 0
+  },
+  {
+    q: "Which gas is produced by complete combustion of carbon fuel?",
+    options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
     answer: 2
   },
   {
-    q: "Which instrument measures steam pressure in a boiler?",
-    options: ["Sight glass", "Pressure gauge", "Depth gauge", "Pressure regulator"],
-    answer: 1
-  },
-  {
-    q: "The purpose of a relief valve is",
-    options: ["Safety", "Fuel inlet", "Compress air", "Fresh air intake"],
+    q: "What is the purpose of an air cooler in a turbocharged engine?",
+    options: ["Cool compressed air", "Heat fuel", "Cool seawater", "Increase oil pressure"],
     answer: 0
   },
   {
-    q: "Turning gear on a main engine is provided for",
-    options: ["Releasing fuel", "Turning the engine during maintenance", "Cooling the engine", "Starting the boiler"],
+    q: "Which instrument measures the temperature of exhaust gas?",
+    options: ["Ammeter", "Pyrometer", "Pressure gauge", "Tachometer"],
     answer: 1
   },
   {
-    q: "Which part of a diesel engine moves inside the cylinder?",
-    options: ["Piston", "Flywheel", "Bedplate", "Camshaft"],
+    q: "What is the main function of a starting air system?",
+    options: ["Start the main engine", "Cool the engine", "Clean fuel", "Supply drinking water"],
     answer: 0
+  },
+  {
+    q: "Which component stores compressed starting air?",
+    options: ["Air receiver", "Oil sump", "Expansion tank", "Freshwater tank"],
+    answer: 0
+  },
+  {
+    q: "What is the function of an air compressor?",
+    options: ["Increase air pressure", "Reduce water level", "Filter lubricating oil", "Generate steam"],
+    answer: 0
+  },
+  {
+    q: "Which device prevents excessive pressure in a boiler?",
+    options: ["Safety valve", "Globe valve", "Check valve", "Butterfly valve"],
+    answer: 0
+  },
+  {
+    q: "What indicates the water level inside a boiler?",
+    options: ["Pressure gauge", "Water level gauge glass", "Thermometer", "Tachometer"],
+    answer: 1
+  },
+  {
+    q: "What is the function of a boiler feed pump?",
+    options: ["Supply feed water to the boiler", "Remove exhaust gas", "Transfer fuel oil", "Cool the generator"],
+    answer: 0
+  },
+  {
+    q: "Which pump is commonly used for bilge water removal?",
+    options: ["Bilge pump", "Fuel injection pump", "Lubricating oil pump", "Boiler feed pump"],
+    answer: 0
+  },
+  {
+    q: "What is the purpose of a bilge system?",
+    options: ["Remove water collected in the bilges", "Supply fuel to engines", "Generate electricity", "Cool the accommodation"],
+    answer: 0
+  },
+  {
+    q: "Which equipment separates water from fuel oil?",
+    options: ["Centrifugal purifier", "Air cooler", "Heat exchanger", "Compressor"],
+    answer: 0
+  },
+  {
+    q: "What is the function of a heat exchanger?",
+    options: ["Transfer heat between fluids", "Increase electrical voltage", "Measure engine speed", "Store compressed air"],
+    answer: 0
+  },
+  {
+    q: "Which type of valve allows flow in one direction only?",
+    options: ["Non-return valve", "Gate valve", "Globe valve", "Butterfly valve"],
+    answer: 0
+  },
+  {
+    q: "What is the purpose of a gasket?",
+    options: ["Prevent leakage between mating surfaces", "Increase engine speed", "Measure pressure", "Lift machinery"],
+    answer: 0
+  },
+  {
+    q: "Which instrument measures electrical voltage?",
+    options: ["Voltmeter", "Ammeter", "Tachometer", "Thermometer"],
+    answer: 0
+  },
+  {
+    q: "Which instrument measures electrical resistance?",
+    options: ["Ohmmeter", "Ammeter", "Pressure gauge", "Pyrometer"],
+    answer: 0
+  },
+  {
+    q: "What is the purpose of an emergency generator?",
+    options: ["Supply emergency electrical power", "Pump fuel to the main engine", "Produce drinking water", "Start the boiler"],
+    answer: 0
+  },
+  {
+    q: "Which extinguisher is suitable for an electrical fire when appropriate for the equipment?",
+    options: ["Water jet", "CO2 extinguisher", "Foam extinguisher", "Seawater hose"],
+    answer: 1
+  },
+  {
+    q: "What does PPE stand for?",
+    options: ["Personal Protective Equipment", "Power Plant Engine", "Pressure Pump Equipment", "Personal Power Engine"],
+    answer: 0
+  },
+  {
+    q: "What should you do before working on machinery?",
+    options: ["Start it immediately", "Ensure it is safely isolated and authorized", "Remove all safety guards", "Ignore warning notices"],
+    answer: 1
   }
 ];
-
+              
 let currentSet = 1;
 let submitted = false;
 
