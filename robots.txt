@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://antony2012-wep.github.io/antony-raj-marine/sitemap.xml
